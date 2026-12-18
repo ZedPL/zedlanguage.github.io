@@ -10,15 +10,18 @@ export const SHOWCASE_EXAMPLES = [
   {
     id: 'loops-records',
     tab: '1. Pure Functions & Loops',
-    kicker: 'Lesson 1 · Pure expressions, records & loop generations',
-    title: 'Clear state transitions with acc\' and dot-exposed .total\'',
+    kicker: 'Lesson 1 · Form 2 (.x) vs. Form 3 (tail) loops & pure inst*.method()',
+    title: 'Clear state transitions with acc\', dot-exposed .c, and c*.bump()',
     blurb:
-      'Values never secretly mutate. In a loop, write a trailing acc\' to return one scalar value, or dot-expose .total\' and .count\' to return a named record — both compile to tight register loops with zero heap allocations.',
-    topicAnchor: '#showcase-overview',
-    topicLabel: 'Try loop generations live',
+      'Values never secretly mutate. End a loop with a Form 3 trailing acc\' for a single scalar, or dot-expose Form 2 fields like initial .c and .count\' to return a record — and invoke ordinary pure methods via c*.bump(...) with zero heap allocations.',
+    topicAnchor: '#frames-dbsp',
+    topicLabel: 'Try loop forms & inst*.method() live',
     expected: 'int:185',
     output: '185',
-    code: `// Loop generations: trailing \`acc'\` returns one value; dot-exposed \`.total'\` returns a record.
+    code: `// Form 3 tail (\`acc'\`), Form 2 dot-exposed (\`initial .c\`), and pure \`c*.bump(...)\`.
+struct Counter { n: int, step: int }
+Counter.bump(d: int) -> Counter = this with { n = this.n + d };
+
 sumTriples(n: int[1..]) -> int = loop i {
   initial acc = 0;
   while i < n;
@@ -27,15 +30,15 @@ sumTriples(n: int[1..]) -> int = loop i {
 };
 
 tally(n: int[1..]) = loop i {
-  initial .total = 0;
+  initial .c = Counter(n: 0, step: 10);
   initial .count = 0;
   while i < n;
-  .total' = total + (i + 1) * 10;
+  c*.bump((i + 1) * c.step);
   .count' = count + 1;
 };
 
 stats = tally(5);
-sumTriples(4) + stats.total + stats.count`,
+sumTriples(4) + stats.c.n + stats.count`,
   },
   {
     id: 'failure-as-data',
@@ -91,10 +94,10 @@ m.stdout <- "deterministic replay ok\\n";
   {
     id: 'collection-fusion',
     tab: '4. Zero-RAM Collection Fusion',
-    kicker: 'Lesson 4 · Cross-function producer-consumer fusion & algebraic morphisms',
+    kicker: 'Lesson 4 · UMP zero-alloc fusion & algebraic morphisms (try Show values)',
     title: 'Pipeline functions fuse into register loops with zero intermediate heap RAM',
     blurb:
-      'Write clean producer and consumer functions with .where(...), .map(...), balanced-tree reduction >< (+), and prefix .scan(0, (+)). Zed fuses pipelines across function boundaries so elements flow in CPU registers without allocating intermediate collections.',
+      'Write clean producer and consumer functions with .where(...), .map(...), balanced-tree reduction >< (+), and prefix .scan(0, (+)). UMP zero-alloc fusion streams elements across function boundaries in CPU registers — click Show values to inspect every line.',
     topicAnchor: '#perceus-persistent',
     topicLabel: 'Explore zero-RAM fusion live',
     expected: 'int:154',
@@ -117,7 +120,7 @@ total + running[4]`,
     kicker: 'Lesson 5 · Exact fractions, sub-byte ints, 15 floats & binary codecs',
     title: 'Exact fractions, sub-byte domains & checked-range TCP/IP wire codecs',
     blurb:
-      'Span exact rat fractions, sub-byte integer ranges (u1, t1_58, i4, u4), and all 15 GPU/CPU float formats (f4e2m1 through f128). Define wire layouts once with exact bit ranges (int[0..=65535]) so packet encoders and decoders stay lossless and overflow-proof.',
+      'Span exact rat fractions, sub-byte integer ranges (u1, t1_58, i4, u4), and all 15 GPU/CPU float formats (f4e2m1 through f128). Declarative struct ... grammar codecs and exact bit ranges (int[0..=65535]) keep wire framing lossless and overflow-proof.',
     topicAnchor: '#c-ffi-dlpack',
     topicLabel: 'Try binary codecs & numerics live',
     expected: 'int:8538',

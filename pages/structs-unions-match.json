@@ -42,6 +42,18 @@
       "expectedTypes": [
         "result: int"
       ]
+    },
+    {
+      "mode": "executable",
+      "parityCheck": false,
+      "id": "structs-mut-method-loop",
+      "title": "Pure `p*.moveBy(...)` in a Form 2 loop",
+      "description": "Calls pure `Point.moveBy` via `p*.moveBy(...)` inside a Form 2 dot-exposed loop (`initial .p`) alongside a Form 3 tail accumulator.",
+      "code": "//@control steps slider min=1 max=8 step=1 label=\"Steps to walk\"\n//@control stepSize slider min=1 max=5 step=1 label=\"Step size\"\n//@control moveDir radio options=\"#east:East (+x)|#north:North (+y)|#diag:Diagonal (+x,+y)\" label=\"Direction\"\n//@output distance number label=\"Final Manhattan distance (Form 2 .p)\"\n//@output totalMoved number label=\"Distance gained (Form 3 tail)\"\nstruct Point { x: int, y: int }\ntype Move = #east | #north | #diag;\n\nPoint.manhattan() -> int = this.x + this.y;\nPoint.moveBy(dir: Move, dist: int) -> Point = match dir {\n  #east -> this with { x = this.x + dist },\n  #north -> this with { y = this.y + dist },\n  #diag -> this with { x = this.x + dist, y = this.y + dist },\n};\n\nsteps = 4;\nstepSize = 3;\nmoveDir = #diag;\norigin = Point(x: 1, y: 2);\n\n// Form 2 dot-exposed initial .p + pure p*.moveBy(...) (no mut keyword)\nwalked = loop i {\n  initial .p = origin;\n  while i < steps;\n  p*.moveBy(moveDir, stepSize);\n};\n\n// Form 3 trailing tail expression returns a scalar directly\n.distance = walked.p.manhattan();\n.totalMoved = loop i {\n  initial acc = 0;\n  while i < steps;\n  acc' = acc + (if moveDir == #diag then stepSize * 2 else stepSize);\n  acc'\n};",
+      "expectedOutput": "record:{distance=int:27,totalMoved=int:24}",
+      "expectedTypes": [
+        "result: {| distance: int, totalMoved: int |}"
+      ]
     }
   ],
   "experiments": [

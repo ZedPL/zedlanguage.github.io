@@ -29,6 +29,16 @@
         "In the second tab, watch prefix `.scan(0, (+))` and tree reductions `>< (+)` / `>< max` update together.",
         "In the third tab, pick an item that is not stocked: the lookup returns `#notFound`, which `else #notFound -> #notStocked` handles cleanly."
       ]
+    },
+    {
+      "heading": "Bijective Maps (`K <-> V`) & `O(1)` `.inv`",
+      "body": "When a mapping is strictly one-to-one (such as HTTP status atoms and numeric codes), Zed's bijective map type `K <-> V` statically rejects duplicate keys and duplicate values at compile time and provides an `O(1)` inverse `.inv` whose involution `m.inv.inv == m` is verified in Lean 4 (`BiMapInvolutionSubtype`). Try the fourth tab to query both forward and inverse directions live.",
+      "keyPoints": [
+        "In `zedc`, `{ #ok <-> 200, #created <-> 201, #notFound <-> 404 }` has exact bijective type `(#ok | #created | #notFound) <-> (200 | 201 | 404)` with total `m[k]` and `m.inv[v]` lookups.",
+        "Any duplicate key or duplicate value in a `BiMap` literal is caught at compile time (`E_DUP_BIMAP_KEY` / `E_DUP_BIMAP_VAL`).",
+        "In the fourth tab, switch the forward status or inverse code (including missing entries) to see bidirectional lookups and explicit `#notFound` handling with `Show values`."
+      ],
+      "surfaceCode": "// Total bijective map (K <-> V) with O(1) inverse .inv in zedc:\ntype HttpCode = (#ok | #created | #notFound) <-> (200 | 201 | 404);\n\nhttpCodes() -> HttpCode = { #ok <-> 200, #created <-> 201, #notFound <-> 404 };\n\nencodeStatus(status: #ok | #created | #notFound) -> 200 | 201 | 404 = {\n  m = httpCodes();\n  m[status]\n};\n\ndecodeStatus(code: 200 | 201 | 404) -> #ok | #created | #notFound = {\n  m = httpCodes();\n  m.inv[code]\n};\n\nroundtripCode(status: #ok | #created | #notFound) -> 200 | 201 | 404 = {\n  m = httpCodes();\n  m.inv.inv[status]\n};"
     }
   ],
   "examples": [
@@ -66,6 +76,18 @@
       "expectedOutput": "int:4",
       "expectedTypes": [
         "result: int | #notStocked"
+      ]
+    },
+    {
+      "mode": "executable",
+      "parityCheck": false,
+      "id": "morphisms-bimap-inverse",
+      "title": "Bidirectional lookup with `.inverse`",
+      "description": "Inverts a one-to-one status-code map (`codes.inverse`) for bidirectional forward and reverse lookups with explicit `#notFound` handling.",
+      "code": "//@control status select options='\"ok\":ok (200)|\"created\":created (201)|\"notFound\":notFound (404)|\"teapot\":teapot (missing)' label=\"Forward lookup key\"\n//@control code select options='200:200|201:201|404:404|500:500 (missing)' label=\"Inverse lookup code\"\n//@output forwardCode badge label=\"Forward lookup (codes.get)\"\n//@output inverseName badge label=\"Inverse lookup (.inverse.get)\"\ncodes = Map((\"ok\", 200), (\"created\", 201), (\"notFound\", 404));\nrev = codes.inverse else #collision -> Map();\nstatus = \"ok\";\ncode = 404;\n.forwardCode = codes.get(status) else #notFound -> #unknownStatus;\n.inverseName = rev.get(code) else #notFound -> #unknownCode;",
+      "expectedOutput": "record:{forwardCode=int:200,inverseName=str:\"notFound\"}",
+      "expectedTypes": [
+        "result: {| forwardCode: int | #unknownStatus, inverseName: Utf8String | #unknownCode |}"
       ]
     }
   ],
