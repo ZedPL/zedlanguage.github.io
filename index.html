@@ -4,19 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zed Programming Language — Live Documentation &amp; Interactive Playground</title>
-  <meta name="description" content="Zed: a friendly, pure expression language whose programs are proved acyclic dependency graphs, with universal partial evaluation. Zero-lock multicore native binaries, exact types, physical units, built-in calculus, and no garbage collector. Try 26 live lessons in your browser.">
+  <meta name="description" content="Zed: a pure expression language with proved acyclic
+    dependency graphs, UMP static Perceus, cross-function fusion, 1,520+ zero-trust Lean 4
+    theorems, and 7/8 Core-0 benchmarks beating gcc -O3 C11 at 0.69x wall geomean.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="topbar" role="banner">
     <div class="topbar-brand">
-      <button id="sidebar-toggle" class="icon-btn" type="button" aria-label="Toggle navigation" aria-expanded="true" hidden>&#9776;</button>
+      <button id="sidebar-toggle" class="icon-btn" type="button"
+        aria-label="Toggle navigation" aria-expanded="true" hidden>&#9776;</button>
       <a class="brand-link" href="#home">
         <span class="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 128 128" width="22" height="22" focusable="false">
             <g transform="translate(64,64) scale(3.35) translate(-179.35,-139.38)">
-              <path fill="currentColor" d="m 169.31096,126.98632 v 1.80449 h 18.10293 l -11.19463,18.80189 h 2.06776 l 11.10175,-18.80189 v -1.80449 z m 11.30412,4.30248 -11.24503,18.68025 v 1.8047 h 20.0513 v -1.8047 H 171.4132 l 11.1835,-18.68025 z"/>
+              <path fill="currentColor"
+                d="m 169.31096,126.98632 v 1.80449 h 18.10293 l -11.19463,18.80189
+                   h 2.06776 l 11.10175,-18.80189 v -1.80449 z
+                   m 11.30412,4.30248 -11.24503,18.68025 v 1.8047 h 20.0513
+                   v -1.8047 H 171.4132 l 11.1835,-18.68025 z"/>
             </g>
           </svg>
         </span>
@@ -28,23 +35,32 @@
       <nav class="topbar-nav" aria-label="Primary navigation">
         <a id="nav-home" class="nav-pill is-active" href="#home">Overview</a>
         <a id="nav-docs" class="nav-pill" href="#showcase-overview">Interactive Tour</a>
-        <a class="nav-link" href="https://github.com/ZedPL/zedc/wiki" target="_blank" rel="noopener noreferrer">Wiki</a>
-        <a class="nav-link" href="https://github.com/ZedPL/zedc/tree/main/design" target="_blank" rel="noopener noreferrer">Design Spec</a>
+        <a class="nav-link" href="https://github.com/ZedPL/zedc/wiki"
+          target="_blank" rel="noopener noreferrer">Wiki</a>
+        <a class="nav-link" href="https://github.com/ZedPL/zedc/tree/main/design"
+          target="_blank" rel="noopener noreferrer">Design Spec</a>
         <a class="nav-pill" href="benchmarks.html">Benchmarks</a>
-        <a class="nav-link" href="https://marketplace.visualstudio.com/items?itemName=zedpl.zed" target="_blank" rel="noopener noreferrer">VS Code</a>
-        <a class="nav-link" href="https://github.com/ZedPL/zedc" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="nav-link"
+          href="https://marketplace.visualstudio.com/items?itemName=zedpl.zed"
+          target="_blank" rel="noopener noreferrer">VS Code</a>
+        <a class="nav-link" href="https://github.com/ZedPL/zedc"
+          target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
     </div>
     <div class="topbar-actions">
-      <span id="runner-badge" class="status-pill" title="In-browser Zed compiler status">Loading runner</span>
-      <button id="theme-toggle" class="action-btn" type="button" aria-label="Switch color theme">Light Mode</button>
+      <span id="runner-badge" class="status-pill"
+        title="In-browser Zed compiler status">Loading runner</span>
+      <button id="theme-toggle" class="action-btn" type="button"
+        aria-label="Switch color theme">Light Mode</button>
     </div>
   </header>
 
   <section id="landing-view" class="landing-view" aria-label="Zed Language Overview">
     <div class="landing-shell">
       <div class="hero">
-        <div class="hero-eyebrow">One clean language &bull; Native multicore speed &bull; No garbage collector</div>
+        <div class="hero-eyebrow">
+          One clean language &bull; Native multicore speed &bull; No garbage collector
+        </div>
         <h1 class="hero-title">
           Write it once, clearly.<br>
           <span class="hero-gradient">Zed proves it and makes it fast.</span>
@@ -53,31 +69,34 @@
           Zed is a friendly, expression-oriented language built on two superpowers:
           <strong>every program is a statically proved acyclic dependency graph</strong>, and
           <strong>any pure code can run at compile time</strong> whenever its inputs are known.
-          Together they take you from one clean language to zero-lock multicore native binaries
-          (from a <strong>536 B static-syscall ELF</strong> up to <code>&lt; 1 MB</code> with the full multicore runtime) across 6 native targets + WASI &mdash; with exact types, physical units,
-          built-in calculus &amp; AD, lossless binary grammars, Perceus zero-RAM fusion, and a runtime tailored to every target.
+          Together they deliver <strong>7/8 Core-0 benchmarks beating <code>gcc -O3</code>
+          C11 at 0.69&times; wall geomean</strong> in <strong>238&ndash;286 KB stripped
+          ELFs</strong> (down to a <strong>536 B static-syscall ELF</strong>) across 6 native
+          targets + WASI &mdash; with UMP static Perceus, cross-function fusion, exact types,
+          physical units, built-in calculus &amp; AD, and lossless binary grammars.
         </p>
         <div class="hero-cta">
           <a class="btn-primary" href="#showcase-overview">Start the Interactive Tour &rarr;</a>
-          <a class="btn-secondary" href="https://github.com/ZedPL/zedc" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a class="btn-secondary" href="https://github.com/ZedPL/zedc/wiki" target="_blank" rel="noopener noreferrer">Read the Wiki</a>
+          <a class="btn-secondary" href="benchmarks.html">View PMU Benchmarks</a>
+          <a class="btn-secondary" href="https://github.com/ZedPL/zedc"
+            target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
         <div class="metrics-strip" aria-label="Verified compiler and benchmark highlights">
           <div class="metric-item">
-            <strong>22/22 crates closed</strong>
-            <span>&ge; 95.00% unrounded R/F/L coverage &amp; 4-way &lt; 1 MB ELF parity</span>
+            <strong>7/8 beat gcc -O3 C11</strong>
+            <span>0.69&times; wall geomean on Core-0 PMU &bull; 238&ndash;286 KB stripped ELFs</span>
           </div>
           <div class="metric-item">
-            <strong>1,255 Lean 4 proofs</strong>
-            <span>1,255 zero-trust theorems, 1,255 guards, 1,303 defs (<code>--trust=0</code>)</span>
+            <strong>1,520+ Lean 4 theorems</strong>
+            <span>Zero-trust machine-checked proofs under <code>--trust=0</code></span>
           </div>
           <div class="metric-item">
-            <strong>118.59&times; / 42.53&times; / 12.33&times;</strong>
-            <span>Nested-record SROA, serial <code>ParBool</code>, 112-bit <code>SmallStr</code> &amp; Lemire <code>fastmod</code></span>
+            <strong>UMP Static Perceus</strong>
+            <span>Cross-fn fusion (0 B heap) &bull; in-place <code>RC == 1</code> reuse</span>
           </div>
           <div class="metric-item">
-            <strong>6 native + WASI &amp; MCP</strong>
-            <span>536 B static ELF, zero-SDK 7-target cross-compile &amp; 19-tool <code>zedc mcp</code></span>
+            <strong>Okabe-Ito Pure-Zed SVGs</strong>
+            <span>Zero Seaborn &bull; 6 native + WASI &amp; 19-tool <code>zedc mcp</code></span>
           </div>
         </div>
       </div>
@@ -95,37 +114,80 @@
             <h3>Statically proved acyclic dependency graphs</h3>
             <p>
               A Zed value never changes after it is created. So every program is a graph of
-              &ldquo;computed from&rdquo; arrows, with no cycles and no hidden writes &mdash; and the compiler
-              <em>proves</em> it. From that one fact:
+              &ldquo;computed from&rdquo; arrows, with no cycles and no hidden writes &mdash;
+              and the compiler <em>proves</em> it. From that one fact:
             </p>
             <ul class="superpower-list">
-              <li><a href="#showcase-parallel-memory">Zero-lock multicore</a>: independent work runs on every core, with no threads, locks, or data races to manage.</li>
-              <li><a href="#ddg-parallelism">Same answer on 1 core or 64</a>: algebraic reductions (<code>&gt;&lt;</code>) and prefix <code>scan</code> combine in a fixed order, bit for bit.</li>
-              <li><a href="#perceus-persistent">Perceus zero-RAM fusion</a>: pipelines stream in registers with zero intermediate heap RAM, and Perceus reuses buffers in place with no GC.</li>
-              <li><a href="#frames-dbsp">Constant-memory streams</a>: loops and streams keep only the few steps they read.</li>
+              <li>
+                <a href="#showcase-parallel-memory">Zero-lock multicore</a>: independent work
+                runs on every core, with no threads, locks, or data races to manage.
+              </li>
+              <li>
+                <a href="#ddg-parallelism">Same answer on 1 core or 64</a>: algebraic reductions
+                (<code>&gt;&lt;</code>) and prefix <code>scan</code> combine in a fixed order,
+                bit for bit.
+              </li>
+              <li>
+                <a href="#perceus-persistent">UMP static Perceus &amp; cross-fn fusion</a>:
+                pipelines stream across functions in CPU registers with <code>0 B</code>
+                intermediate heap, and static Perceus reuses <code>RC == 1</code> buffers in
+                place with no GC.
+              </li>
+              <li>
+                <a href="#frames-dbsp">Constant-memory streams</a>: loops and streams keep only
+                the few steps they read.
+              </li>
             </ul>
           </article>
           <article class="superpower-card">
             <span class="superpower-num">2</span>
             <h3>Universal partial evaluation</h3>
             <p>
-              Because nothing is hidden, the compiler can run <em>any</em> pure function early: at compile time,
-              once at startup, or live &mdash; whichever is the earliest moment its inputs are known. So:
+              Because nothing is hidden, the compiler can run <em>any</em> pure function early:
+              at compile time, once at startup, or live &mdash; whichever is the earliest moment
+              its inputs are known. So:
             </p>
             <ul class="superpower-list">
-              <li><a href="#type-lattice-domains">Proved checks vanish</a>: ranges, bounds, and division checks cost nothing once proved.</li>
-              <li><a href="#interleaved-pe">Unified <code>mix</code> &amp; Futamura</a>: tables, codecs, and interpreters specialize at compile time &mdash; no <code>constexpr</code> dialect or macros.</li>
-              <li><a href="#units-affine">SI &amp; affine units are free</a>: meters, seconds, and <code>°C</code> checked exactly, then erased from the binary.</li>
-              <li><a href="#tensors-ad">Calculus &amp; AD built in</a>: <code>derivative</code>, <code>integral</code>, <code>grad</code>, <code>jvp</code>, <code>vjp</code>, and <code>hvp</code> with units.</li>
-              <li><a href="#interleaved-pe">536 B slim binaries</a>: <code>--single-core</code>, <code>--no-threads</code>, and <code>--freestanding</code> prune unused runtime code to 0 B.</li>
+              <li>
+                <a href="#type-lattice-domains">Proved checks vanish</a>: ranges, bounds, and
+                division checks cost nothing once proved.
+              </li>
+              <li>
+                <a href="#interleaved-pe">Unified <code>mix</code> &amp; Futamura</a>: tables,
+                codecs, and interpreters specialize at compile time &mdash; no
+                <code>constexpr</code> dialect or macros.
+              </li>
+              <li>
+                <a href="#units-affine">SI &amp; affine units are free</a>: meters, seconds, and
+                <code>&deg;C</code> checked exactly, then erased from the binary.
+              </li>
+              <li>
+                <a href="#tensors-ad">Calculus &amp; AD built in</a>: <code>derivative</code>,
+                <code>integral</code>, <code>grad</code>, <code>jvp</code>, <code>vjp</code>,
+                and <code>hvp</code> with units.
+              </li>
+              <li>
+                <a href="#interleaved-pe">238&ndash;286 KB stripped ELFs</a>:
+                <code>--single-core</code>, <code>--no-threads</code>, and
+                <code>--freestanding</code> prune unused runtime code down to 536 B.
+              </li>
             </ul>
           </article>
         </div>
         <ol class="pipeline-strip" aria-label="How a Zed program becomes a binary">
           <li><strong>You write</strong><span>one clean, pure expression language</span></li>
-          <li><strong>Zed proves</strong><span>types, ranges, units, contracts &amp; the dependency graph</span></li>
-          <li><strong>Zed specializes</strong><span>runs everything it can early, for your exact target</span></li>
-          <li><strong>You ship</strong><span>a small, zero-lock multicore native binary or WASI module</span></li>
+          <li>
+            <strong>Zed proves</strong>
+            <span>types, ranges, units, contracts &amp; the dependency graph</span>
+          </li>
+          <li>
+            <strong>Zed specializes</strong>
+            <span>runs everything it can early, for your exact target</span>
+          </li>
+          <li>
+            <strong>You ship</strong>
+            <span>a 238&ndash;286 KB stripped native ELF or WASI module</span>
+          </li>
         </ol>
       </section>
 
@@ -135,9 +197,12 @@
             <span class="topic-kicker">See Zed in Action</span>
             <h2 id="showcase-heading">Eight ideas, from simplest to most advanced</h2>
           </div>
-          <a class="section-link" href="#showcase-overview">Open all 26 interactive lessons &rarr;</a>
+          <a class="section-link" href="#showcase-overview">
+            Open all 26 interactive lessons &rarr;
+          </a>
         </div>
-        <div id="showcase-tabs" class="showcase-tabs" role="tablist" aria-label="Zed showcase examples"></div>
+        <div id="showcase-tabs" class="showcase-tabs" role="tablist"
+          aria-label="Zed showcase examples"></div>
         <div id="showcase-panel" class="showcase-card" role="tabpanel">
           <div class="showcase-meta">
             <span class="topic-kicker" data-showcase-kicker></span>
@@ -148,19 +213,29 @@
                 <span class="output-label">Program output</span>
                 <code data-showcase-output></code>
               </div>
-              <a class="btn-primary btn-sm" data-showcase-cta href="#showcase-overview">Try it live &rarr;</a>
+              <a class="btn-primary btn-sm" data-showcase-cta href="#showcase-overview">
+                Try it live &rarr;
+              </a>
             </div>
           </div>
           <div class="showcase-code-wrap">
             <div class="code-chrome">
               <div class="chrome-left">
-                <span class="chrome-dot"></span><span class="chrome-dot"></span><span class="chrome-dot"></span>
-                <span class="chrome-label">Hover any symbol to inspect types, units &amp; values</span>
+                <span class="chrome-dot"></span><span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-label">
+                  Hover any symbol to inspect types, units &amp; values
+                </span>
               </div>
-              <button class="mini-btn show-values-btn" type="button" data-showcase-show-values aria-pressed="false" title="Unfold computed values and checker types beneath each line">Show values</button>
+              <button class="mini-btn show-values-btn" type="button"
+                data-showcase-show-values aria-pressed="false"
+                title="Unfold computed values and checker types beneath each line">
+                Show values
+              </button>
             </div>
             <pre class="zed-code" data-showcase-pre><code data-showcase-code></code></pre>
-            <div class="zed-unfolded-wrap showcase-unfolded" data-showcase-unfolded hidden></div>
+            <div class="zed-unfolded-wrap showcase-unfolded"
+              data-showcase-unfolded hidden></div>
           </div>
         </div>
       </section>
@@ -176,37 +251,58 @@
           <a class="feature-card" href="#showcase-overview">
             <span class="feature-step">1. Start here</span>
             <h3>Pure Expressions, Records &amp; Loops</h3>
-            <p>Readable expressions, Form 2 dot-exposed records (<code>.total'</code>) vs. Form 3 tails (<code>acc'</code>), and pure <code>inst*.method()</code> record updates.</p>
+            <p>
+              Compare Form 2 dot-exposed <code>.acc</code> vs. Form 3 private <code>acc</code>
+              tails, plus pure <code>inst*.method()</code> struct updates with zero allocations.
+            </p>
             <span class="feature-cta">Open the first lesson &rarr;</span>
           </a>
           <a class="feature-card" href="#failure-as-data">
             <span class="feature-step">2. Safe by construction</span>
             <h3>Failure-as-Data &amp; Exact Ranges</h3>
-            <p>Handle every failure atom in one single-<code>else</code> clause with exact integer ranges like <code>int[0..=100]</code> &mdash; no hidden exceptions.</p>
+            <p>
+              Handle every failure atom in one single-<code>else</code> clause with exact
+              integer ranges like <code>int[0..=100]</code> &mdash; no hidden exceptions.
+            </p>
             <span class="feature-cta">Explore failure-as-data &rarr;</span>
           </a>
           <a class="feature-card" href="#showcase-units-security">
             <span class="feature-step">3. Units &amp; security</span>
             <h3>Physical Units, Ports &amp; @cryptosafe</h3>
-            <p>SI &amp; affine units checked statically, explicit I/O ports for deterministic replay, and branch-free <code>@cryptosafe</code> secrets.</p>
+            <p>
+              SI &amp; affine units checked statically, explicit I/O ports for deterministic
+              replay, and branch-free <code>@cryptosafe</code> secrets.
+            </p>
             <span class="feature-cta">Explore units &amp; security &rarr;</span>
           </a>
           <a class="feature-card" href="#perceus-persistent">
             <span class="feature-step">4. Zero-RAM pipelines</span>
-            <h3>Collection Fusion &amp; Binary Codecs</h3>
-            <p>UMP zero-alloc fusion across functions with inline <em>Show values</em>, bijective maps (<code>K &lt;-&gt; V</code> &amp; <code>.inv</code>), and lossless <code>struct ... grammar</code> codecs.</p>
-            <span class="feature-cta">Explore fusion &amp; codecs &rarr;</span>
+            <h3>UMP Static Perceus &amp; Cross-Fn Fusion</h3>
+            <p>
+              Static RC elision, cross-function zero-alloc fusion with inline
+              <em>Show values</em>, bijective maps (<code>K &lt;-&gt; V</code>), and lossless
+              <code>struct ... grammar</code> codecs.
+            </p>
+            <span class="feature-cta">Explore fusion &amp; Perceus &rarr;</span>
           </a>
           <a class="feature-card" href="#indexed-families">
             <span class="feature-step">5. Parallelism &amp; calculus</span>
             <h3>Wavefront DP, Calculus &amp; AD</h3>
-            <p>Auto-parallelized anti-diagonal wavefronts, <code>&gt;&lt;</code> / <code>scan</code> reductions, and built-in <code>derivative</code>, <code>integral</code>, <code>grad</code>, <code>jvp</code>, <code>vjp</code>, and <code>hvp</code>.</p>
+            <p>
+              Auto-parallelized anti-diagonal wavefronts, <code>&gt;&lt;</code> /
+              <code>scan</code> reductions, and built-in <code>derivative</code>,
+              <code>integral</code>, <code>grad</code>, <code>jvp</code>, <code>vjp</code>,
+              and <code>hvp</code>.
+            </p>
             <span class="feature-cta">Explore wavefront DP &amp; AD &rarr;</span>
           </a>
           <a class="feature-card" href="#interleaved-pe">
-            <span class="feature-step">6. Specialization &amp; targets</span>
-            <h3>Unified PE, 536 B ELFs &amp; 6+1 Targets</h3>
-            <p>Futamura interpreter specialization, compile-time lookup tables, and dead-runtime pruning down to a 536 B static-syscall ELF across 6 native targets + WASI.</p>
+            <span class="feature-step">6. Specialization &amp; proofs</span>
+            <h3>Unified PE, 1,520+ Lean Proofs &amp; 6+1 Targets</h3>
+            <p>
+              Futamura interpreter specialization, 1,520+ zero-trust Lean 4 theorems, and
+              238&ndash;286 KB stripped ELFs (down to 536 B) across 6 native targets + WASI.
+            </p>
             <span class="feature-cta">Explore partial evaluation &rarr;</span>
           </a>
         </div>
@@ -222,27 +318,77 @@
         <div class="ecosystem-grid">
           <div class="eco-card">
             <h3>One Command-Line Tool, 6 Native Targets + WASI</h3>
-            <p>A single <code>zedc</code> binary formats, checks, runs, and cross-compiles to 6 native targets &mdash; Linux, macOS, and Windows (<code>x86_64</code> &amp; <code>aarch64</code>) &mdash; plus <code>wasm32-wasi</code> with no external SDK.</p>
+            <p>
+              A single <code>zedc</code> binary formats, checks, runs, and cross-compiles to 6
+              native targets &mdash; Linux, macOS, and Windows (<code>x86_64</code> &amp;
+              <code>aarch64</code>) &mdash; plus <code>wasm32-wasi</code> with no external SDK.
+            </p>
             <pre class="cli-snippet"><code>zedc run hello.zed
 zedc build --opt release --target aarch64-macos app.zed -o app-mac
 zedc build --opt release --target x86_64-windows --single-core app.zed -o app.exe
 zedc build --opt release --target wasm32-wasi --no-threads app.zed -o app.wasm
-zedc mcp --root .   # LSP-backed MCP 2024-11-05 server (19 tools incl. 12 lsp_*)</code></pre>
-            <p>Native <code>zedc mcp</code> speaks MCP <code>2024-11-05</code> over stdio with <strong>19 tools</strong> (7 core compiler/skill tools + <strong>12 <code>lsp_*</code> semantic tools</strong>) plus <code>resources/*</code> and <code>prompts/*</code> serving <code>design/ZED_AUTHORING_PROMPT.md</code> and embedded compiler skills.</p>
+zedc mcp --root .  # LSP-backed MCP 2024-11-05 server (19 tools)</code></pre>
+            <p>
+              Native <code>zedc mcp</code> speaks MCP <code>2024-11-05</code> over stdio with
+              <strong>19 tools</strong> (7 core compiler/skill tools + <strong>12
+              <code>lsp_*</code> semantic tools</strong>) plus <code>resources/*</code> and
+              <code>prompts/*</code> serving <code>design/ZED_AUTHORING_PROMPT.md</code>.
+            </p>
           </div>
           <div class="eco-card">
-            <h3>Repositories &amp; Editor Support</h3>
+            <h3>Repositories, Community &amp; Editor Support</h3>
             <ul class="eco-links">
-              <li><a href="https://zedpl.org/" target="_blank" rel="noopener noreferrer"><strong>zedpl.org</strong> &mdash; official homepage, guided tour &amp; live playground</a></li>
-              <li><a href="https://github.com/ZedPL/zedc" target="_blank" rel="noopener noreferrer"><strong>ZedPL/zedc</strong> &mdash; the compiler, its self-hosted core &amp; the design spec</a></li>
-              <li><a href="https://github.com/ZedPL/zedc/wiki" target="_blank" rel="noopener noreferrer"><strong>Zed Wiki</strong> &mdash; motivation, partial evaluation &amp; the multicore story explained</a></li>
-              <li><a href="https://github.com/ZedPL/libzed" target="_blank" rel="noopener noreferrer"><strong>ZedPL/libzed</strong> &mdash; the pure-Zed standard library</a></li>
-              <li><a href="https://github.com/ZedPL/zed-benchmarks" target="_blank" rel="noopener noreferrer"><strong>ZedPL/zed-benchmarks</strong> &mdash; cross-language benchmarks with hardware counters</a></li>
-              <li><a href="https://github.com/ZedPL/make-no-mistakes" target="_blank" rel="noopener noreferrer"><strong>ZedPL/make-no-mistakes</strong> &mdash; the language-design defect catalog</a></li>
-              <li><a href="https://github.com/ZedPL/zedc/blob/main/docs/CORE_MINIMIZATION_STDLIB_PUSHDOWN.md" target="_blank" rel="noopener noreferrer"><strong>Core Minimization Blueprint (&sect;9.2)</strong> &mdash; 129 &rarr; ~52 axiomatic ops via <code>S0</code> PE &amp; UMP</a></li>
-              <li><a href="https://github.com/ZedPL/zedc/blob/main/docs/TWO_AXIS_COMPILER_SPECIALIZATION.md" target="_blank" rel="noopener noreferrer"><strong>Two-Axis Specialization Spec (&sect;10.0)</strong> &mdash; <code>HostSpec &times; CompilerTargetProfile</code></a></li>
-              <li><a href="https://marketplace.visualstudio.com/items?itemName=zedpl.zed" target="_blank" rel="noopener noreferrer"><strong>VS Code extension (<code>zedpl.zed</code>)</strong> &mdash; language server, live dependency-graph margin &amp; notebooks</a></li>
-              <li><a href="rain.html"><strong>Comparative Research Report</strong> &mdash; Rain vs. Zed design &amp; verification analysis</a></li>
+              <li>
+                <a href="https://zedpl.org/" target="_blank" rel="noopener noreferrer">
+                  <strong>zedpl.org</strong> &mdash; official homepage &amp; live playground
+                </a>
+              </li>
+              <li>
+                <a href="https://x.com/ZedLang" target="_blank" rel="noopener noreferrer">
+                  <strong>@ZedLang on X</strong> &mdash; compiler updates &amp; benchmark notes
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/ZedPL/zedc" target="_blank"
+                  rel="noopener noreferrer">
+                  <strong>ZedPL/zedc</strong> &mdash; compiler, self-hosted core &amp; spec
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/ZedPL/zedc/wiki" target="_blank"
+                  rel="noopener noreferrer">
+                  <strong>Zed Wiki</strong> &mdash; motivation, PE &amp; multicore guide
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/ZedPL/libzed" target="_blank"
+                  rel="noopener noreferrer">
+                  <strong>ZedPL/libzed</strong> &mdash; pure-Zed standard library &amp; charting
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/ZedPL/zed-benchmarks" target="_blank"
+                  rel="noopener noreferrer">
+                  <strong>ZedPL/zed-benchmarks</strong> &mdash; Core-0 PMU Okabe-Ito SVGs
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/ZedPL/make-no-mistakes" target="_blank"
+                  rel="noopener noreferrer">
+                  <strong>ZedPL/make-no-mistakes</strong> &mdash; language-design defect catalog
+                </a>
+              </li>
+              <li>
+                <a href="https://marketplace.visualstudio.com/items?itemName=zedpl.zed"
+                  target="_blank" rel="noopener noreferrer">
+                  <strong>VS Code (<code>zedpl.zed</code>)</strong> &mdash; LSP &amp; notebooks
+                </a>
+              </li>
+              <li>
+                <a href="rain.html">
+                  <strong>Comparative Research Report</strong> &mdash; Rain vs. Zed analysis
+                </a>
+              </li>
             </ul>
           </div>
         </div>
@@ -254,7 +400,8 @@ zedc mcp --root .   # LSP-backed MCP 2024-11-05 server (19 tools incl. 12 lsp_*)
     <aside id="sidebar" class="sidebar" aria-label="Documentation curriculum">
       <div class="sidebar-tools">
         <label class="sr-only" for="toc-filter">Filter topics</label>
-        <input id="toc-filter" class="filter-input" type="search" placeholder="Filter lessons (e.g. units, maps, calculus)..." autocomplete="off">
+        <input id="toc-filter" class="filter-input" type="search"
+          placeholder="Filter lessons (e.g. units, maps, calculus)..." autocomplete="off">
         <div class="tree-controls">
           <button id="expand-all" class="mini-btn" type="button">Expand all</button>
           <button id="collapse-all" class="mini-btn" type="button">Collapse all</button>

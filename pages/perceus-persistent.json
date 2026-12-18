@@ -5,10 +5,10 @@
   "bfsLevel": 4,
   "anchor": "#perceus-persistent",
   "title": "Memory Reuse Without a Garbage Collector",
-  "summary": "Stream multi-stage pipelines directly in CPU registers with Perceus zero-RAM producer-consumer fusion — and whenever data is stored, share unchanged structure across versions and reuse unique (`rc == 1`) memory in place with no garbage collector.",
+  "summary": "UMP static Perceus and cross-function fusion stream multi-stage pipelines in CPU registers with 0 B intermediate heap — and whenever data is stored, static RC elision reuses unique (`rc == 1`) memory in place with no garbage collector.",
   "highlights": [
-    "Perceus zero-RAM fusion: chained `produce -> filter -> reduce` pipelines stream elements in registers without allocating intermediate arrays in RAM.",
-    "When a value has no other readers (`rc == 1`), Perceus updates and recycles its memory in place at C speed.",
+    "UMP cross-function fusion: chained `produce -> filter -> reduce` pipelines stream elements across function boundaries in registers with 0 B intermediate heap.",
+    "UMP static Perceus: compile-time RC elision removes redundant refcount traffic and recycles unique (`rc == 1`) memory in place at C11 speed.",
     "Memory is freed the instant its last use finishes: no garbage collector, no lifetime annotations, and no pauses."
   ],
   "prerequisites": [
@@ -21,7 +21,7 @@
   ],
   "sections": [
     {
-      "heading": "Perceus In-Place Reuse & Zero-RAM Producer-Consumer Fusion",
+      "heading": "UMP Static Perceus & Cross-Function Zero-RAM Fusion",
       "body": "Modern RAM is far slower than CPU registers. Whenever one pure function produces a collection and passes it to a consumer (even across separate functions, as in the second tab), Zed fuses the producer and consumer so elements stream directly in registers with zero intermediate heap RAM. And when you do keep snapshots of data (as in the first tab), Perceus exact reference counting shares unchanged structure and mutates unique (`rc == 1`) buffers in place the instant the old snapshot is no longer needed.",
       "keyPoints": [
         "In the first tab, untick `keepSnapshot`: once `base` is not read after `next` is built, Perceus can reuse its storage in place.",

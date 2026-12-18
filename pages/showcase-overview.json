@@ -7,9 +7,9 @@
   "title": "Why Zed? Friendly Syntax, Native Speed",
   "summary": "Write clean, readable code like a modern scripting language and get tiny, fast native programs — with no null pointers, no surprise exceptions, and no garbage-collector pauses.",
   "highlights": [
-    "Clean, expression-oriented syntax with explicit loop generations (`acc'` for a single value, `.total'` for a named record).",
+    "Clean, expression-oriented syntax with explicit loop mutation: private `acc` + trailing `acc'` (Form 3), dot-exposed `.acc` (Form 2), and pure `inst*.method()` struct updates.",
     "Division by zero, out-of-range indexes, and unit mix-ups are caught before your program ever runs.",
-    "Compiles to standalone native binaries — from a 536 B static-syscall Linux ELF up to < 1 MB with the full multicore runtime — across 6 native targets + WASI, or runs right here in your browser."
+    "Compiles to 238-286 KB stripped ELFs (down to 536 B static-syscall ELF) beating gcc -O3 C11 on 7/8 Core-0 benchmarks at 0.69x wall geomean across 6 native targets + WASI."
   ],
   "prerequisites": [],
   "seeAlso": [
@@ -60,6 +60,18 @@
       "expectedOutput": "record:{scalarSum=int:30,exposedTotal=int:30,stepsRun=int:5}",
       "expectedTypes": [
         "result: {| exposedTotal: int, scalarSum: int, stepsRun: int |}"
+      ]
+    },
+    {
+      "mode": "executable",
+      "parityCheck": false,
+      "id": "overview-inst-method-loops",
+      "title": "Loop mutation: inst*.method() and .acc vs acc",
+      "description": "Interactive comparison of private `acc` (Form 3 trailing `acc'`), dot-exposed `.acc` (Form 2 record), and pure `inst*.method()` struct updates (`m*.add` and `m*.stepAndRead`).",
+      "code": "//@control steps slider min=1 max=10 step=1 label=\"Loop steps\"\n//@control stepDelta slider min=1 max=5 step=1 label=\"Step gain\"\n//@output scalarAcc number label=\"Private acc (Form 3 acc')\"\n//@output recordAcc number label=\"Dot-exposed .acc (Form 2)\"\n//@output methodTotal number label=\"m*.add() via .m.total\"\n//@output tracedTotal number label=\"m*.stepAndRead() final\"\n//@output prevSum number label=\"Sum of returned prev values\"\nstruct Meter { total: int, gain: int }\nMeter.add(x: int) -> Meter = this with { total = this.total + x * this.gain };\nMeter.stepAndRead(x: int) -> (Meter, int) = (\n  this with { total = this.total + x * this.gain },\n  this.total,\n);\n\nsteps = 4;\nstepDelta = 3;\n\n// 1. Private `acc` (Form 3): trailing `acc'` returns a single scalar directly.\n.scalarAcc = loop i {\n  initial acc = 0;\n  while i < steps;\n  acc' = acc + (i + 1) * stepDelta;\n  acc'\n};\n\n// 2. Dot-exposed `.acc` (Form 2): loop returns a record exposing `.acc`.\n.recordAcc = loop i {\n  initial .acc = 0;\n  while i < steps;\n  acc' = acc + (i + 1) * stepDelta;\n}.acc;\n\n// 3. Pure `inst*.method()` state-only update (`m*.add`).\n.methodTotal = loop i {\n  initial .m = Meter(total: 0, gain: stepDelta);\n  while i < steps;\n  m*.add(i + 1);\n}.m.total;\n\n// 4. Value-returning `prev = m*.stepAndRead(...)` with Form 2 record.\ntraced = loop i {\n  initial .m = Meter(total: 0, gain: stepDelta);\n  initial .prevSum = 0;\n  while i < steps;\n  prev = m*.stepAndRead(i + 1);\n  prevSum' = prevSum + prev;\n};\n.tracedTotal = traced.m.total;\n.prevSum = traced.prevSum;",
+      "expectedOutput": "record:{scalarAcc=int:30,recordAcc=int:30,methodTotal=int:30,tracedTotal=int:30,prevSum=int:30}",
+      "expectedTypes": [
+        "result: {| methodTotal: int, prevSum: int, recordAcc: int, scalarAcc: int, tracedTotal: int |}"
       ]
     },
     {
