@@ -10,8 +10,8 @@ playground, and hardware-PMU benchmark portal for the **Zed** programming langua
   **`zedc`** (compiler / formatter / test / audit / profile / RP-DAG LSP / 20-tool MCP),
   **`zedi`** ("Jedi" — standalone interpreter, JIT script runner, and interactive REPL), and
   **`zedsh`** (interactive & scripting shell with single-stream `|` pipes & `with prop: val`
-  routing) via Homebrew, Scoop, WinGet, Chocolatey, **Omarchy & Arch Linux (`zedpl-bin` direct
-  `pacman` repo at `https://zedpl.org/arch/$arch` + `omacom/omarchy-pkgs` recipe for
+  routing) via Homebrew, Scoop, WinGet, Chocolatey, **Omarchy & Arch Linux (`zedpl-bin` `.pkg.tar.zst`
+  packages on GitHub Releases + `omacom/omarchy-pkgs` recipe for
   `omarchy pkg add zedpl-bin`)**, Arch AUR *(deferred/paused while AUR sign-ups remain closed)*,
   COPR, APT/RPM (`.deb`/`.rpm`), Nix flake, npm (`@zedpl/cli`), PyPI (`zedpl`), mise/asdf,
   Docker/GHCR (`ghcr.io/zedpl/zedpl`), universal SHA-256-verified installers
@@ -27,8 +27,8 @@ playground, and hardware-PMU benchmark portal for the **Zed** programming langua
   GPU (CUDA PTX / Vulkan SPIR-V) and pure-Zed HDL (SystemVerilog / FIRRTL) & MCU (ARM Cortex-M /
   RISC-V RV32IMAC / AVR8) backend packages.
 - **Pure-Zed Self-Compilation & Core-0 Hardware-PMU Benchmarks:** Pure-Zed `stage2 -> stage3`
-  self-compilation runs in **`7.95s`** (**`3.02×` faster** & **`5.00×` smaller** at
-  **`4.53 MB`** stripped vs. Cranelift-Speed `stage1` `24.00s` / `22.69 MB`, bit-identical
+  self-compilation runs in **`7.57s`** (**`2.96×` faster** & **`5.00×` smaller** at
+  **`4.53 MB`** stripped vs. Cranelift-Speed `stage1` `22.41s` / `22.69 MB`, bit-identical
   SHA-256), while pure-Zed `zedc_full` native ELF64 `build` emits standalone `x86_64-linux`
   executables down to **`568 B`**. Verified pre-opt-blitz Core-0 hardware-PMU baselines deliver
   **`7/8` Core-0 benchmarks beating `gcc -O3` C11** at **`0.69x` wall geomean** (`238-286 KB`

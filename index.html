@@ -7,7 +7,7 @@
   <meta name="description" content="Zed: a pure expression language with proved acyclic
     dependency graphs, UMP static Perceus, cross-function fusion, 2,241 zero-trust Lean 4
     theorems, multi-call binaries (zedc, zedi, zedsh) across 16 install channels (including
-    Omarchy &amp; Arch Linux), 7.95s pure-Zed self-compilation, 9/9 Cross-OS x Cross-ISA CI,
+    Omarchy &amp; Arch Linux), 7.57s pure-Zed self-compilation, 9/9 Cross-OS x Cross-ISA CI,
     and verified pre-opt-blitz Core-0 benchmarks beating gcc -O3 C11 on 7/8 workloads at
     0.69x wall geomean.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -78,9 +78,9 @@
           <strong>16 cross-platform installation channels</strong> (including <strong>Omarchy
           &amp; Arch Linux</strong> via direct <code>pacman</code> repo &amp;
           <code>omacom/omarchy-pkgs</code>), Zed self-compiles <code>stage2 &rarr; stage3</code>
-          in <strong>7.95s</strong> (<strong>3.02&times; faster</strong> &amp;
+          in <strong>7.57s</strong> (<strong>2.96&times; faster</strong> &amp;
           <strong>5.00&times; smaller</strong> at <strong>4.53 MB</strong> stripped vs.
-          Cranelift-Speed <code>stage1</code> 24.00s / 22.69 MB, bit-identical SHA-256), emits
+          Cranelift-Speed <code>stage1</code> 22.41s / 22.69 MB, bit-identical SHA-256), emits
           pure-Zed <code>zedc_full</code> native ELF64 binaries down to <strong>568 B</strong>
           (with <strong>7/8 verified pre-opt-blitz Core-0 benchmarks beating <code>gcc -O3</code>
           C11 at 0.69&times; wall geomean</strong> in 238&ndash;286 KB ELFs), and passes
@@ -98,8 +98,8 @@
         </div>
         <div class="metrics-strip" aria-label="Verified compiler and benchmark highlights">
           <div class="metric-item">
-            <strong>7.95s &bull; 4.53 MB Self-Host</strong>
-            <span>3.02&times; faster &amp; 5.00&times; smaller vs. stage1 (SHA-256 identical)</span>
+            <strong>7.57s &bull; 4.53 MB Self-Host</strong>
+            <span>2.96&times; faster &amp; 5.00&times; smaller vs. stage1 (SHA-256 identical)</span>
           </div>
           <div class="metric-item">
             <strong>2,241 Lean 4 theorems</strong>
@@ -356,8 +356,8 @@
               <strong>16 cross-platform installation channels</strong> (macOS Developer ID
               <code>org.zedpl.*</code> notarized, Windows Authenticode signed, SLSA provenance):
               Homebrew, Scoop, WinGet, Chocolatey, <strong>Omarchy &amp; Arch Linux
-              (<code>zedpl-bin</code> direct <code>pacman</code> repo at
-              <code>https://zedpl.org/arch/$arch</code> + <code>omacom/omarchy-pkgs</code> recipe
+              (<code>zedpl-bin</code> <code>.pkg.tar.zst</code> packages on GitHub Releases +
+              <code>omacom/omarchy-pkgs</code> recipe
               for <code>omarchy pkg add zedpl-bin</code>)</strong>, Arch AUR <em>(deferred/paused
               while AUR sign-ups remain closed)</em>, COPR, APT/RPM (<code>.deb</code>/<code>.rpm</code>),
               Nix flake, npm (<code>@zedpl/cli</code>), PyPI (<code>zedpl</code>), mise/asdf,
@@ -369,7 +369,7 @@ curl -fsSL https://zedpl.org/install.sh | sh
 # irm https://zedpl.org/install.ps1 | iex
 
 # Package managers (16 channels: Homebrew, Omarchy/Arch pacman, WinGet, Scoop, Choco, COPR, ...)
-omarchy pkg add zedpl-bin       # Omarchy (omacom/omarchy-pkgs) | Arch pacman: https://zedpl.org/arch/$arch
+omarchy pkg add zedpl-bin       # Omarchy (omacom/omarchy-pkgs) | Arch: pacman -U zedpl-bin-*.pkg.tar.zst
 brew install zedpl/tap/zedpl    # or: winget install ZedPL.Zed
 npm install -g @zedpl/cli       # or: uv tool install zedpl
 

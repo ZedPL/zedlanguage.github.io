@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zed Benchmarks — Cross-Language Performance &amp; Hardware PMU Charts</title>
   <meta name="description" content="Core-0 hardware-PMU pure-Zed Okabe-Ito libzed.charting
-    SVGs (zero Seaborn): 7.95s / 4.53 MB pure-Zed stage2-&gt;stage3 self-compilation (3.02x
+    SVGs (zero Seaborn): 7.57s / 4.53 MB pure-Zed stage2-&gt;stage3 self-compilation (2.96x
     faster &amp; 5.00x smaller vs. Cranelift-Speed stage1), verified pre-opt-blitz baselines
     beating gcc -O3 C11 on 7/8 Core-0 benchmarks at 0.69x wall geomean, down to 568 B pure-Zed
     ELF64, 2,241 zero-trust Lean 4 theorems, and UMP static Perceus + cross-function fusion.">
@@ -73,9 +73,9 @@
           <a href="https://github.com/ZedPL/zed-benchmarks"
             target="_blank" rel="noopener noreferrer">ZedPL/zed-benchmarks</a>.
           Pure-Zed <code>stage2 &rarr; stage3</code> self-compilation runs in
-          <strong>7.95s</strong> (<strong>3.02&times; faster</strong> &amp;
+          <strong>7.57s</strong> (<strong>2.96&times; faster</strong> &amp;
           <strong>5.00&times; smaller</strong> at <strong>4.53 MB</strong> stripped vs.
-          Cranelift-Speed <code>stage1</code> 24.00s / 22.69 MB, bit-identical SHA-256), while
+          Cranelift-Speed <code>stage1</code> 22.41s / 22.69 MB, bit-identical SHA-256), while
           verified pre-optimization-blitz baselines beat <code>gcc -O3</code> C11 on
           <strong>7/8 Core-0 benchmarks at 0.69&times; wall geomean</strong> (238&ndash;286 KB
           stripped ELFs; down to <strong>568 B</strong> via pure-Zed <code>zedc_full</code>
@@ -95,8 +95,8 @@
         </div>
         <div class="metrics-strip" aria-label="Core-0 Hardware-PMU shootout highlights">
           <div class="metric-item">
-            <strong>7.95s &bull; 4.53 MB Self-Host</strong>
-            <span>3.02&times; faster &amp; 5.00&times; smaller vs. stage1 (24.00s / 22.69 MB)</span>
+            <strong>7.57s &bull; 4.53 MB Self-Host</strong>
+            <span>2.96&times; faster &amp; 5.00&times; smaller vs. stage1 (22.41s / 22.69 MB)</span>
           </div>
           <div class="metric-item">
             <strong>7/8 beat gcc -O3 C11</strong>
@@ -137,10 +137,10 @@
             <tbody>
               <tr>
                 <td><strong>Pure-Zed Self-Compilation (<code>stage2 &rarr; stage3</code>)</strong></td>
-                <td class="bench-win">7.95s (3.02&times; faster) &bull; 4.53 MB (5.00&times; smaller)</td>
+                <td class="bench-win">7.57s (2.96&times; faster) &bull; 4.53 MB (5.00&times; smaller)</td>
                 <td>
                   Bit-identical SHA-256 fixpoint vs. Cranelift-Speed <code>stage1</code>
-                  (24.00s / 22.69 MB), with Rideau&ndash;Leroy <code>regalloc_verify</code>,
+                  (22.41s / 22.69 MB), with Rideau&ndash;Leroy <code>regalloc_verify</code>,
                   Pettis&ndash;Hansen PGO layout, SIMD tag-window <code>FlatMap</code>, and
                   radix-16 persistent <code>PMapBTree</code>.
                 </td>
