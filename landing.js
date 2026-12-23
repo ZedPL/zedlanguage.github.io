@@ -31,14 +31,14 @@ sumTriples(n: int[1..]) -> int = loop i {
 
 tally(n: int[1..]) = loop i {
   initial .c = Counter(n: 0, step: 10);
-  initial .count = 0;
+  initial count = 0;
   while i < n;
   c*.bump((i + 1) * c.step);
   .count' = count + 1;
 };
 
 stats = tally(5);
-sumTriples(4) + stats.c.n + stats.count`,
+sumTriples(4) + stats.c.n + stats.count'`,
   },
   {
     id: 'failure-as-data',
@@ -46,27 +46,27 @@ sumTriples(4) + stats.c.n + stats.count`,
     kicker: 'Lesson 2 · Algebraic single-else multi-arm error handling',
     title: 'Every possible failure is an explicit value — never a hidden exception',
     blurb:
-      'Operations that can fail return ordinary union types like int | #outOfBounds | #divByZero. Handle every failure arm in one clean single-else clause right where it happens, and the compiler proves nothing slips through.',
+      'Operations that can fail return ordinary union types like int | #outOfBounds | #divByZero. Handle every failure arm in one clean single-else clause — rewriting to domain atoms or marking intentional in-band defaults with @sentinel — and the compiler proves nothing slips through.',
     topicAnchor: '#failure-as-data',
     topicLabel: 'Try failure-as-data live',
     expected: 'int:19',
     output: '19',
     code: `// Failure-as-data: single \`else\` handles every failure atom explicitly (no exceptions).
-computeRate(divisors: [int], idx: int) -> int | #outOfBounds | #divByZero = {
+computeRate(divisors: [int], idx: int) -> int | #outOfBounds | #divByZero {
   d = divisors[idx];
   120 div d
-};
+}
 
 divisors = [6, 0, 12];
 ok = computeRate(divisors:, idx: 0)
-  else #outOfBounds -> -1,
-       #divByZero -> 0;
+  else #outOfBounds -> @sentinel -1,
+       #divByZero -> @sentinel 0;
 zero = computeRate(divisors:, idx: 1)
-  else #outOfBounds -> -1,
-       #divByZero -> 0;
+  else #outOfBounds -> @sentinel -1,
+       #divByZero -> @sentinel 0;
 oob = computeRate(divisors:, idx: 5)
-  else #outOfBounds -> -1,
-       #divByZero -> 0;
+  else #outOfBounds -> @sentinel -1,
+       #divByZero -> @sentinel 0;
 ok + zero + oob`,
   },
   {
@@ -107,7 +107,7 @@ activeScores(xs: [int], cutoff: int) -> [int] =
   xs.where(x -> x >= cutoff).map(x -> x * 2).orderedValues;
 
 sumAll(ys: [int]) -> int =
-  ys >< (+) else #empty -> 0;
+  ys >< (+) else #empty -> @sentinel 0;
 
 readings = [5, 12, 8, 20, 15];
 total = sumAll(activeScores(readings, 10));
@@ -161,7 +161,7 @@ countPaths(rows: int[1..=8], cols: int[1..=8]) -> int {
   paths[r in 1..=rows][c in 1..=cols] = paths[r - 1][c] + paths[r][c - 1]
     with paths[0][c in 0..=cols] = 1,
     paths[r in 1..=rows][0] = 1;
-  paths[rows][cols] else #notFound -> 0
+  paths[rows][cols] else #notFound -> @sentinel 0
 }
 
 countPaths(rows: 4, cols: 4)`,
@@ -205,7 +205,7 @@ KNOWN = brighten(160);
 TABLE = for i in 0..<256 { brighten(i) };
 
 reading = 200;  // in a real program: from a sensor or a file
-(TABLE[reading] else #outOfBounds -> 0) + KNOWN`,
+(TABLE[reading] else #outOfBounds -> @sentinel 0) + KNOWN`,
   },
 ];
 

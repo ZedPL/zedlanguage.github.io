@@ -46,7 +46,7 @@
       "id": "frames-fib-window",
       "title": "Constant-memory Fibonacci sliding window",
       "description": "Advances a two-slot window across N steps using unambiguous primed updates.",
-      "code": "//@control steps slider min=0 max=20 step=1 label=\"Fibonacci step N\"\n//@output result number label=\"Fib(N)\"\nfib(n: int) -> int = {\n  r = loop i {\n    initial .prev = 0;\n    initial .curr = 1;\n    while i < n;\n    prev' = curr;\n    curr' = prev + curr;\n  };\n  r.prev\n};\n\nsteps = 10;\nfib(n: steps)",
+      "code": "//@control steps slider min=0 max=20 step=1 label=\"Fibonacci step N\"\n//@output result number label=\"Fib(N)\"\nfib(n: int) -> int {\n  r = loop i {\n    initial .prev = 0;\n    initial .curr = 1;\n    while i < n;\n    prev' = curr;\n    curr' = prev + curr;\n  };\n  r.prev\n}\n\nsteps = 10;\nfib(n: steps)",
       "expectedOutput": "int:55",
       "expectedTypes": [
         "result: int"
@@ -84,7 +84,7 @@
       "prompt": "Slide `steps` to 15 to compute `Fib(15) = 610` in constant memory.",
       "hint": "Try starting with `.prev = 2; .curr = 1;` in the editor to switch to Lucas numbers!",
       "mode": "executable",
-      "tryCode": "//@control steps slider min=0 max=20 step=1 label=\"Fibonacci step N\"\n//@output result number label=\"Fib(N)\"\nfib(n: int) -> int = {\n  r = loop i {\n    initial .prev = 0;\n    initial .curr = 1;\n    while i < n;\n    prev' = curr;\n    curr' = prev + curr;\n  };\n  r.prev\n};\n\nsteps = 15;\nfib(n: steps)",
+      "tryCode": "//@control steps slider min=0 max=20 step=1 label=\"Fibonacci step N\"\n//@output result number label=\"Fib(N)\"\nfib(n: int) -> int {\n  r = loop i {\n    initial .prev = 0;\n    initial .curr = 1;\n    while i < n;\n    prev' = curr;\n    curr' = prev + curr;\n  };\n  r.prev\n}\n\nsteps = 15;\nfib(n: steps)",
       "expectedOutput": "int:610"
     },
     {

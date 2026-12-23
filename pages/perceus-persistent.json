@@ -37,7 +37,7 @@
       "id": "perceus-persistent-snapshot",
       "title": "Immutable snapshot vs. updated collection",
       "description": "Appends a new value to produce `next` while keeping the original `base` snapshot completely intact.",
-      "code": "//@control newItem slider min=5 max=50 step=5 label=\"Appended item\"\n//@control keepSnapshot checkbox label=\"Include original snapshot in total\"\n//@output result number label=\"Summed total\"\nsumList(xs: [int]) -> int = {\n  r = loop i {\n    initial .acc = 0;\n    while i < xs.len;\n    v = xs[i] else #outOfBounds -> 0;\n    acc' = acc + v;\n  };\n  r.acc\n};\n\nbase = [10, 20, 30];\nnewItem = 15;\nkeepSnapshot = true;\nnext = base ++ [newItem];\nif keepSnapshot then sumList(xs: base) + sumList(xs: next) else sumList(xs: next)",
+      "code": "//@control newItem slider min=5 max=50 step=5 label=\"Appended item\"\n//@control keepSnapshot checkbox label=\"Include original snapshot in total\"\n//@output result number label=\"Summed total\"\nsumList(xs: [int]) -> int = xs.foldl(0, (acc, v) -> acc + v);\n\nbase = [10, 20, 30];\nnewItem = 15;\nkeepSnapshot = true;\nnext = base.push(newItem);\nif keepSnapshot then sumList(xs: base) + sumList(xs: next) else sumList(xs: next)",
       "expectedOutput": "int:135",
       "expectedTypes": [
         "result: int"
@@ -49,7 +49,7 @@
       "id": "perceus-zero-ram-fusion",
       "title": "Zero-RAM producer-consumer fusion",
       "description": "Cross-function `produce -> keepAbove -> ><` pipeline: elements stream through registers with zero intermediate heap allocation.",
-      "code": "//@control gain slider min=1 max=6 step=1 label=\"Gain factor\"\n//@control cutoff slider min=0 max=30 step=5 label=\"Keep values above\"\n//@output fusedSum number label=\"Fused sum (>< (+))\"\n//@output fusedPeak number label=\"Fused peak (>< max)\"\nproduce(xs: [int], gain: int) -> [int] = for x in xs { x * gain + 1 };\nkeepAbove(ys: [int], cutoff: int) -> [int] = ys.where(y -> y > cutoff).orderedValues;\n\nsamples = [2, 5, 8, 11, 14];\ngain = 2;\ncutoff = 10;\n// Cross-function deforestation + horizontal fusion: zero intermediate arrays in RAM.\nstreamed = keepAbove(produce(samples, gain), cutoff);\n.fusedSum = streamed >< (+) else #empty -> 0;\n.fusedPeak = streamed >< max else #empty -> 0;",
+      "code": "//@control gain slider min=1 max=6 step=1 label=\"Gain factor\"\n//@control cutoff slider min=0 max=30 step=5 label=\"Keep values above\"\n//@output fusedSum number label=\"Fused sum (>< (+))\"\n//@output fusedPeak number label=\"Fused peak (>< max)\"\nproduce(xs: [int], gain: int) -> [int] = for x in xs { x * gain + 1 };\nkeepAbove(ys: [int], cutoff: int) -> [int] = ys.where(y -> y > cutoff).orderedValues;\n\nsamples = [2, 5, 8, 11, 14];\ngain = 2;\ncutoff = 10;\n// Cross-function deforestation + horizontal fusion: zero intermediate arrays in RAM.\nstreamed = keepAbove(produce(samples, gain), cutoff);\n.fusedSum = streamed >< (+) else #empty -> @sentinel 0;\n.fusedPeak = streamed >< max else #empty -> @sentinel 0;",
       "expectedOutput": "record:{fusedSum=int:80,fusedPeak=int:29}",
       "expectedTypes": [
         "result: {| fusedPeak: int, fusedSum: int |}"
@@ -63,7 +63,7 @@
       "prompt": "Set `newItem` to 40 and `keepSnapshot` to `false` so only `next` (`10 + 20 + 30 + 40 = 100`) is summed.",
       "hint": "When `base` is no longer used after `next` is built, Zed reuses its storage in place instead of copying it.",
       "mode": "executable",
-      "tryCode": "//@control newItem slider min=5 max=50 step=5 label=\"Appended item\"\n//@control keepSnapshot checkbox label=\"Include original snapshot in total\"\n//@output result number label=\"Summed total\"\nsumList(xs: [int]) -> int = {\n  r = loop i {\n    initial .acc = 0;\n    while i < xs.len;\n    v = xs[i] else #outOfBounds -> 0;\n    acc' = acc + v;\n  };\n  r.acc\n};\n\nbase = [10, 20, 30];\nnewItem = 40;\nkeepSnapshot = false;\nnext = base ++ [newItem];\nif keepSnapshot then sumList(xs: base) + sumList(xs: next) else sumList(xs: next)",
+      "tryCode": "//@control newItem slider min=5 max=50 step=5 label=\"Appended item\"\n//@control keepSnapshot checkbox label=\"Include original snapshot in total\"\n//@output result number label=\"Summed total\"\nsumList(xs: [int]) -> int = xs.foldl(0, (acc, v) -> acc + v);\n\nbase = [10, 20, 30];\nnewItem = 40;\nkeepSnapshot = false;\nnext = base.push(newItem);\nif keepSnapshot then sumList(xs: base) + sumList(xs: next) else sumList(xs: next)",
       "expectedOutput": "int:100"
     }
   ],

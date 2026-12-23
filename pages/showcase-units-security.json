@@ -99,7 +99,7 @@
       "prompt": "Reading `table[secret]` would load a different memory address for each secret value — a classic cache-timing leak. `@cryptosafe` rejects it.",
       "hint": "Scan the whole table and pick the entry with a branch-free select instead, so every secret takes the same time.",
       "mode": "expected_error",
-      "tryCode": "@cryptosafe\nlookup(i: int[0..=3] with taint(#secret)) -> int = [10, 20, 30, 40][i] else #outOfBounds -> 0;\n\nlookup(2)",
+      "tryCode": "@cryptosafe\nlookup(i: int[0..=3] with taint(#secret)) -> int = [10, 20, 30, 40][i];\n\nlookup(2)",
       "expectedErrorCode": "E_CRYPTOSAFE_SECRET_INDEX"
     }
   ],

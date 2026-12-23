@@ -36,7 +36,7 @@
       "id": "parallel-and-branches",
       "title": "Independent cost branches with parallel `&&&` guard",
       "description": "Validates an order amount with parallel `&&&` and computes two independent cost components cleanly.",
-      "code": "//@control orderValue slider min=0 max=120 step=10 label=\"Order amount (valid: 10..100)\"\n//@output result number label=\"Total charge\" unit=\"credits\"\ninValidRange(amount: int) -> bool = amount > 0 &&& amount <= 100;\n\nquoteOrder(amount: int) -> int = {\n  // These two bindings do not depend on each other,\n  // so Zed can evaluate them in parallel safely.\n  scaledItems = amount * 3;\n  handlingFee = amount + 12;\n  if inValidRange(amount:) then scaledItems + handlingFee else 0\n};\n\norderValue = 20;\nquoteOrder(amount: orderValue)",
+      "code": "//@control orderValue slider min=0 max=120 step=10 label=\"Order amount (valid: 10..100)\"\n//@output result number label=\"Total charge\" unit=\"credits\"\ninValidRange(amount: int) -> bool = amount > 0 &&& amount <= 100;\n\nquoteOrder(amount: int) -> int {\n  // These two bindings do not depend on each other,\n  // so Zed can evaluate them in parallel safely.\n  scaledItems = amount * 3;\n  handlingFee = amount + 12;\n  if inValidRange(amount:) then scaledItems + handlingFee else 0\n}\n\norderValue = 20;\nquoteOrder(amount: orderValue)",
       "expectedOutput": "int:92",
       "expectedTypes": [
         "result: int"
@@ -50,7 +50,7 @@
       "prompt": "Slide `orderValue` to 110 (above the 100 limit) and see `inValidRange` reject it cleanly.",
       "hint": "When `orderValue > 100`, `inValidRange` returns `false`, so `quoteOrder` returns `0`.",
       "mode": "executable",
-      "tryCode": "//@control orderValue slider min=0 max=120 step=10 label=\"Order amount (valid: 10..100)\"\n//@output result number label=\"Total charge\" unit=\"credits\"\ninValidRange(amount: int) -> bool = amount > 0 &&& amount <= 100;\n\nquoteOrder(amount: int) -> int = {\n  scaledItems = amount * 3;\n  handlingFee = amount + 12;\n  if inValidRange(amount:) then scaledItems + handlingFee else 0\n};\n\norderValue = 110;\nquoteOrder(amount: orderValue)",
+      "tryCode": "//@control orderValue slider min=0 max=120 step=10 label=\"Order amount (valid: 10..100)\"\n//@output result number label=\"Total charge\" unit=\"credits\"\ninValidRange(amount: int) -> bool = amount > 0 &&& amount <= 100;\n\nquoteOrder(amount: int) -> int {\n  scaledItems = amount * 3;\n  handlingFee = amount + 12;\n  if inValidRange(amount:) then scaledItems + handlingFee else 0\n}\n\norderValue = 110;\nquoteOrder(amount: orderValue)",
       "expectedOutput": "int:0"
     }
   ],

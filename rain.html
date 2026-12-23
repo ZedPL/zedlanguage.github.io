@@ -379,7 +379,7 @@
     <h1>Rain (<code>ab0fd7c</code>, v0.7) vs. Zed</h1>
     <div class="meta-grid">
       <div><strong>Target:</strong> <code>https://github.com/robertguss/rain</code> (commit <code>ab0fd7c</code>, Rain v0.7) compared against Zed (<code>design/</code> and <code>crates/</code>).</div>
-      <div><strong>Method:</strong> Direct source, grammar, formal-proof, spike, runtime, and test-harness audit of Rain (<code>76,812</code> LOC across <code>206</code> files, including live native + 200-seed VOPR execution) cross-checked against Zed's normative specification (<code>design/</code>) and actual workspace crates (<code>crates/</code>, <code>verify/lean/ZedVerify.lean</code>). Strictly read-only against both repositories.</div>
+      <div><strong>Method:</strong> Direct source, grammar, formal-proof, spike, runtime, and test-harness audit of Rain (<code>76,812</code> LOC across <code>206</code> files, including live native + 200-seed VOPR execution) cross-checked against Zed's normative specification (<code>design/</code>) and actual Rust workspace crates (<code>crates/</code>, <code>verify/lean/ZedVerify.lean</code>). Strictly read-only against both repositories.</div>
     </div>
   </header>
 
@@ -521,7 +521,7 @@
           <ul>
             <li><strong>Exact mechanism in Rain:</strong> <code>rain/tools/rain.py:60,588-1051</code> inspects <code>.init_array</code>/<code>.ctors</code>/<code>.preinit_array</code>/<code>.fini_array</code>/<code>.dtors</code> (ELF) and <code>__mod_init_func</code>/<code>__mod_term_func</code> (Mach-O) and rejects any archive containing static load-time constructors/destructors, while compiling C shims with <code>-MMD -MF</code> to pin every transitive header.</li>
             <li><strong>What Zed currently has vs. lacks:</strong> <code>crates/zed-codegen/src/ffi_call/seal.rs</code> checks <code>STB_LOCAL</code> and <code>DT_NEEDED</code>, <strong>but does NOT inspect <code>.init_array</code>/<code>.preinit_array</code>/<code>.ctors</code>/<code>.fini_array</code> (<code>__mod_init_func</code>)</strong>. A single <code>__attribute__((constructor))</code> in a linked foreign object executes arbitrary syscalls before <code>main(m)</code> even starts, bypassing Zed's capability graph!</li>
-            <li><strong>Value-add for Zed:</strong> Very low cost (~120&ndash;180 LOC using <code>zed-codegen</code>'s existing <code>object</code> crate) sealing a genuine capability-escape hole unless <code>isolate: true</code> or explicitly waived in <code>zed.manifest</code>.</li>
+            <li><strong>Value-add for Zed:</strong> Very low cost (~120&ndash;180 LOC using <code>zed-codegen</code>'s existing Rust <code>object</code> crate) sealing a genuine capability-escape hole unless <code>isolate: true</code> or explicitly waived in <code>zed.manifest</code>.</li>
           </ul>
         </article>
 

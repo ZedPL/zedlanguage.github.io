@@ -33,7 +33,7 @@
       "keyPoints": [
         "In the first tab, `.total = 0` sets the starting value and `total' = ...` computes the next step — move the cutoff slider or toggle the bonus to see it recompile live.",
         "In the second tab, both forms compute the same sum: trailing `acc'` yields a single `int`, while `.total'` and `.count'` yield a `{ total, count }` record.",
-        "Reading `readings[i]` could go past the end of the list, so Zed asks you to say what happens then (`else #outOfBounds -> 0`). Crashes from bad indexes simply cannot happen."
+        "Because the loop guard checks `while i < readings.len`, Zed statically proves `readings[i]` is always in bounds — no runtime bounds check and no out-of-bounds crash can happen."
       ]
     }
   ],
@@ -44,7 +44,7 @@
       "id": "overview-score-pipeline",
       "title": "Weighted sensor score",
       "description": "Scores a list of readings against an adjustable cutoff, with an optional bonus.",
-      "code": "//@control cutoff slider min=0 max=10 step=1 label=\"Score cutoff\"\n//@control bonus checkbox label=\"Add +3 bonus per match\"\n//@output result meter label=\"Total score\" min=0 max=60 unit=\"pts\"\nscoreReading(reading: int, cutoff: int, bonus: bool) -> int = {\n  extra = if bonus then 3 else 0;\n  if reading > cutoff then reading * 2 + extra else 0\n};\n\nreadings = [2, 4, 6, 9, 10];\ncutoff = 4;\nbonus = true;\nr = loop i {\n  initial .total = 0;\n  while i < readings.len;\n  val = readings[i] else #outOfBounds -> 0;\n  total' = total + scoreReading(reading: val, cutoff:, bonus:);\n};\nr.total",
+      "code": "//@control cutoff slider min=0 max=10 step=1 label=\"Score cutoff\"\n//@control bonus checkbox label=\"Add +3 bonus per match\"\n//@output result meter label=\"Total score\" min=0 max=60 unit=\"pts\"\nscoreReading(reading: int, cutoff: int, bonus: bool) -> int {\n  extra = if bonus then 3 else 0;\n  if reading > cutoff then reading * 2 + extra else 0\n}\n\nreadings = [2, 4, 6, 9, 10];\ncutoff = 4;\nbonus = true;\nr = loop i {\n  initial .total = 0;\n  while i < readings.len;\n  val = readings[i];\n  total' = total + scoreReading(reading: val, cutoff:, bonus:);\n};\nr.total",
       "expectedOutput": "int:59",
       "expectedTypes": [
         "result: int"
@@ -56,7 +56,7 @@
       "id": "overview-loop-generations",
       "title": "Loop generations: acc' vs .total'",
       "description": "Compare a scalar loop ending with trailing `acc'` against a record-returning loop using dot-exposed `.total'` and `.count'`.",
-      "code": "//@control steps slider min=1 max=10 step=1 label=\"Loop steps\"\n//@control scale slider min=1 max=5 step=1 label=\"Step multiplier\"\n//@output scalarSum number label=\"Trailing acc' result\"\n//@output exposedTotal number label=\"Dot-exposed .total' field\"\n//@output stepsRun number label=\"Dot-exposed .count' field\"\nsteps = 5;\nscale = 2;\n// Form A: trailing acc' returns a single scalar value directly.\n.scalarSum = loop i {\n  initial acc = 0;\n  while i < steps;\n  acc' = acc + (i + 1) * scale;\n  acc'\n};\n// Form B: dot-exposed .total' and .count' return a named record.\nstats = loop i {\n  initial .total = 0;\n  initial .count = 0;\n  while i < steps;\n  .total' = total + (i + 1) * scale;\n  .count' = count + 1;\n};\n.exposedTotal = stats.total;\n.stepsRun = stats.count;",
+      "code": "//@control steps slider min=1 max=10 step=1 label=\"Loop steps\"\n//@control scale slider min=1 max=5 step=1 label=\"Step multiplier\"\n//@output scalarSum number label=\"Trailing acc' result\"\n//@output exposedTotal number label=\"Dot-exposed .total' field\"\n//@output stepsRun number label=\"Dot-exposed .count' field\"\nsteps = 5;\nscale = 2;\n// Form A: trailing acc' returns a single scalar value directly.\n.scalarSum = loop i {\n  initial acc = 0;\n  while i < steps;\n  acc' = acc + (i + 1) * scale;\n  acc'\n};\n// Form B: dot-exposed .total' and .count' return a named record.\nstats = loop i {\n  initial total = 0;\n  initial count = 0;\n  while i < steps;\n  .total' = total + (i + 1) * scale;\n  .count' = count + 1;\n};\n.exposedTotal = stats.total';\n.stepsRun = stats.count';",
       "expectedOutput": "record:{scalarSum=int:30,exposedTotal=int:30,stepsRun=int:5}",
       "expectedTypes": [
         "result: {| exposedTotal: int, scalarSum: int, stepsRun: int |}"
@@ -69,7 +69,7 @@
       "title": "Loop mutation: inst*.method() and .acc vs acc",
       "description": "Interactive comparison of private `acc` (Form 3 trailing `acc'`), dot-exposed `.acc` (Form 2 record), and pure `inst*.method()` struct updates (`m*.add` and `m*.stepAndRead`).",
       "code": "//@control steps slider min=1 max=10 step=1 label=\"Loop steps\"\n//@control stepDelta slider min=1 max=5 step=1 label=\"Step gain\"\n//@output scalarAcc number label=\"Private acc (Form 3 acc')\"\n//@output recordAcc number label=\"Dot-exposed .acc (Form 2)\"\n//@output methodTotal number label=\"m*.add() via .m.total\"\n//@output tracedTotal number label=\"m*.stepAndRead() final\"\n//@output prevSum number label=\"Sum of returned prev values\"\nstruct Meter { total: int, gain: int }\nMeter.add(x: int) -> Meter = this with { total = this.total + x * this.gain };\nMeter.stepAndRead(x: int) -> (Meter, int) = (\n  this with { total = this.total + x * this.gain },\n  this.total,\n);\n\nsteps = 4;\nstepDelta = 3;\n\n// 1. Private `acc` (Form 3): trailing `acc'` returns a single scalar directly.\n.scalarAcc = loop i {\n  initial acc = 0;\n  while i < steps;\n  acc' = acc + (i + 1) * stepDelta;\n  acc'\n};\n\n// 2. Dot-exposed `.acc` (Form 2): loop returns a record exposing `.acc`.\n.recordAcc = loop i {\n  initial .acc = 0;\n  while i < steps;\n  acc' = acc + (i + 1) * stepDelta;\n}.acc;\n\n// 3. Pure `inst*.method()` state-only update (`m*.add`).\n.methodTotal = loop i {\n  initial .m = Meter(total: 0, gain: stepDelta);\n  while i < steps;\n  m*.add(i + 1);\n}.m.total;\n\n// 4. Value-returning `prev = m*.stepAndRead(...)` with Form 2 record.\ntraced = loop i {\n  initial .m = Meter(total: 0, gain: stepDelta);\n  initial .prevSum = 0;\n  while i < steps;\n  prev = m*.stepAndRead(i + 1);\n  prevSum' = prevSum + prev;\n};\n.tracedTotal = traced.m.total;\n.prevSum = traced.prevSum;",
-      "expectedOutput": "record:{scalarAcc=int:30,recordAcc=int:30,methodTotal=int:30,tracedTotal=int:30,prevSum=int:30}",
+      "expectedOutput": "record:{scalarAcc=int:30,recordAcc=int:30,methodTotal=int:30,prevSum=int:30,tracedTotal=int:30}",
       "expectedTypes": [
         "result: {| methodTotal: int, prevSum: int, recordAcc: int, scalarAcc: int, tracedTotal: int |}"
       ]
@@ -94,7 +94,7 @@
       "prompt": "Raise the cutoff to 6 and turn off the bonus, so only readings strictly above 6 count.",
       "hint": "Only 9 and 10 are greater than 6, so the total is 9 × 2 + 10 × 2 = 38.",
       "mode": "executable",
-      "tryCode": "//@control cutoff slider min=0 max=10 step=1 label=\"Score cutoff\"\n//@control bonus checkbox label=\"Add +3 bonus per match\"\n//@output result meter label=\"Total score\" min=0 max=60 unit=\"pts\"\nscoreReading(reading: int, cutoff: int, bonus: bool) -> int = {\n  extra = if bonus then 3 else 0;\n  if reading > cutoff then reading * 2 + extra else 0\n};\n\nreadings = [2, 4, 6, 9, 10];\ncutoff = 6;\nbonus = false;\nr = loop i {\n  initial .total = 0;\n  while i < readings.len;\n  val = readings[i] else #outOfBounds -> 0;\n  total' = total + scoreReading(reading: val, cutoff:, bonus:);\n};\nr.total",
+      "tryCode": "//@control cutoff slider min=0 max=10 step=1 label=\"Score cutoff\"\n//@control bonus checkbox label=\"Add +3 bonus per match\"\n//@output result meter label=\"Total score\" min=0 max=60 unit=\"pts\"\nscoreReading(reading: int, cutoff: int, bonus: bool) -> int {\n  extra = if bonus then 3 else 0;\n  if reading > cutoff then reading * 2 + extra else 0\n}\n\nreadings = [2, 4, 6, 9, 10];\ncutoff = 6;\nbonus = false;\nr = loop i {\n  initial .total = 0;\n  while i < readings.len;\n  val = readings[i];\n  total' = total + scoreReading(reading: val, cutoff:, bonus:);\n};\nr.total",
       "expectedOutput": "int:38"
     }
   ]

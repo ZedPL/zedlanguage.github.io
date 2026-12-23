@@ -31,7 +31,7 @@
     },
     {
       "heading": "Totals That Never Depend on Core Count",
-      "body": "Parallel sums in most languages give slightly different floating-point answers depending on how the work was split. Zed's combine operator `><` always groups the elements in the same balanced tree, so `readings >< (+)` and `readings >< max` produce bit-identical results whether one core or many did the work. An empty list would have no total, so `else #empty -> 0` says what to return then.",
+      "body": "Parallel sums in most languages give slightly different floating-point answers depending on how the work was split. Zed's combine operator `><` always groups the elements in the same balanced tree, so `readings >< (+)` and `readings >< max` produce bit-identical results whether one core or many did the work. An empty list would have no total, so `else #empty -> @sentinel 0` says what to return then.",
       "keyPoints": [
         "Drag the scale slider: every reading is multiplied first, then squared and summed.",
         "For floats, `><` also bounds rounding error to grow only with the logarithm of the list length."
@@ -57,7 +57,7 @@
       "id": "ddg-deterministic-reduce",
       "title": "Deterministic parallel totals",
       "description": "Sum and maximum with `><`, which always combines in the same tree shape.",
-      "code": "//@control scale slider min=1 max=10 step=1 label=\"Scale every reading by\"\n//@output sumOfSquares number label=\"Sum of squares (>< (+))\"\n//@output largest number label=\"Largest reading (>< max)\"\nreadings = [3, 1, 4, 1, 5, 9, 2, 6];\nscale = 1;\nscaled = readings.map(v -> v * scale);\n// `><` combines every element in a fixed balanced-tree order, so the result\n// is bit-for-bit identical no matter how many cores share the work.\n.sumOfSquares = scaled.map(v -> v * v) >< (+) else #empty -> 0;\n.largest = scaled >< max else #empty -> 0;",
+      "code": "//@control scale slider min=1 max=10 step=1 label=\"Scale every reading by\"\n//@output sumOfSquares number label=\"Sum of squares (>< (+))\"\n//@output largest number label=\"Largest reading (>< max)\"\nreadings = [3, 1, 4, 1, 5, 9, 2, 6];\nscale = 1;\nscaled = readings.map(v -> v * scale);\n// `><` combines every element in a fixed balanced-tree order, so the result\n// is bit-for-bit identical no matter how many cores share the work.\n.sumOfSquares = scaled.map(v -> v * v) >< (+) else #empty -> @sentinel 0;\n.largest = scaled >< max else #empty -> @sentinel 0;",
       "expectedOutput": "record:{sumOfSquares=int:173,largest=int:9}",
       "expectedTypes": [
         "result: {| largest: int, sumOfSquares: int |}"
