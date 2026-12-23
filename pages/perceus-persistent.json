@@ -5,11 +5,11 @@
   "bfsLevel": 4,
   "anchor": "#perceus-persistent",
   "title": "Memory Reuse Without a Garbage Collector",
-  "summary": "UMP static Perceus and cross-function fusion stream multi-stage pipelines in CPU registers with 0 B intermediate heap — and whenever data is stored, static RC elision reuses unique (`rc == 1`) memory in place with no garbage collector.",
+  "summary": "UMP static Perceus and cross-function fusion stream multi-stage pipelines in CPU registers with 0 B intermediate heap — backed by SIMD tag-window `FlatMap` (87.5% load, zero tombstones), radix-16 persistent `PMapBTree`, Pettis–Hansen PGO layout, and static RC elision reusing unique (`rc == 1`) memory in place with no garbage collector.",
   "highlights": [
     "UMP cross-function fusion: chained `produce -> filter -> reduce` pipelines stream elements across function boundaries in registers with 0 B intermediate heap.",
-    "UMP static Perceus: compile-time RC elision removes redundant refcount traffic and recycles unique (`rc == 1`) memory in place at C11 speed.",
-    "Memory is freed the instant its last use finishes: no garbage collector, no lifetime annotations, and no pauses."
+    "UMP static Perceus + fast containers: compile-time RC elision recycles unique (`rc == 1`) memory in place across SIMD tag-window `FlatMap` (87.5% load, zero tombstones) and radix-16 persistent `PMapBTree` at C11 speed.",
+    "Memory is freed the instant its last use finishes: no garbage collector, no lifetime annotations, and no pauses — mechanized across 2,241 zero-trust Lean 4 theorems."
   ],
   "prerequisites": [
     "morphisms-maps",

@@ -9,7 +9,7 @@
   "highlights": [
     "Clean, expression-oriented syntax with explicit loop mutation: private `acc` + trailing `acc'` (Form 3), dot-exposed `.acc` (Form 2), and pure `inst*.method()` struct updates.",
     "Division by zero, out-of-range indexes, and unit mix-ups are caught before your program ever runs.",
-    "Compiles to 238-286 KB stripped ELFs (down to 536 B static-syscall ELF) beating gcc -O3 C11 on 7/8 verified pre-opt-blitz Core-0 benchmarks at 0.69x wall geomean across Linux/macOS/Windows/WASI, plus GPU, HDL, and MCU backends."
+    "Compiles to 238-286 KB stripped ELFs (down to 568 B pure-Zed `zedc_full` native ELF64; `stage2 -> stage3` self-compilation in 7.95s / 4.53 MB stripped) beating gcc -O3 C11 on 7/8 verified pre-opt-blitz Core-0 benchmarks at 0.69x wall geomean across 9/9 Cross-OS × Cross-ISA CI targets, plus GPU, HDL, and MCU backends."
   ],
   "prerequisites": [],
   "seeAlso": [

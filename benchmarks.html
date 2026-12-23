@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zed Benchmarks — Cross-Language Performance &amp; Hardware PMU Charts</title>
   <meta name="description" content="Core-0 hardware-PMU pure-Zed Okabe-Ito libzed.charting
-    SVGs (zero Seaborn): verified pre-opt-blitz baselines beating gcc -O3 C11 on 7/8 Core-0
-    benchmarks at 0.69x wall geomean, 238-286 KB stripped ELFs, 2,188 zero-trust Lean 4
-    theorems, and UMP static Perceus + cross-function fusion.">
+    SVGs (zero Seaborn): 7.95s / 4.53 MB pure-Zed stage2-&gt;stage3 self-compilation (3.02x
+    faster &amp; 5.00x smaller vs. Cranelift-Speed stage1), verified pre-opt-blitz baselines
+    beating gcc -O3 C11 on 7/8 Core-0 benchmarks at 0.69x wall geomean, down to 568 B pure-Zed
+    ELF64, 2,241 zero-trust Lean 4 theorems, and UMP static Perceus + cross-function fusion.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -71,13 +72,18 @@
           pinned Core-0 Linux <code>perf_event_open</code> runs in
           <a href="https://github.com/ZedPL/zed-benchmarks"
             target="_blank" rel="noopener noreferrer">ZedPL/zed-benchmarks</a>.
-          On verified pre-optimization-blitz baselines, Zed beats <code>gcc -O3</code> C11 on
-          <strong>7/8 Core-0 benchmarks at 0.69&times; wall geomean</strong>, compiles to
-          <strong>238&ndash;286 KB stripped ELFs</strong>, and verifies optimizer &amp; tiny-TCB
-          soundness with <strong>2,188 zero-trust Lean 4 theorems</strong> (<code>2,188/2,188</code>
-          axiom-guarded under <code>--trust=0</code>). <em>Post-optimization-blitz pure-Zed
-          benchmarks will refresh these numbers and charts once the pure-Zed optimization blitz
-          completes.</em>
+          Pure-Zed <code>stage2 &rarr; stage3</code> self-compilation runs in
+          <strong>7.95s</strong> (<strong>3.02&times; faster</strong> &amp;
+          <strong>5.00&times; smaller</strong> at <strong>4.53 MB</strong> stripped vs.
+          Cranelift-Speed <code>stage1</code> 24.00s / 22.69 MB, bit-identical SHA-256), while
+          verified pre-optimization-blitz baselines beat <code>gcc -O3</code> C11 on
+          <strong>7/8 Core-0 benchmarks at 0.69&times; wall geomean</strong> (238&ndash;286 KB
+          stripped ELFs; down to <strong>568 B</strong> via pure-Zed <code>zedc_full</code>
+          native ELF64 <code>build</code>), backed by <strong>2,241 zero-trust Lean 4
+          theorems</strong> (<code>2,241/2,241</code> axiom-guarded, 0 <code>sorry</code>,
+          0 custom axioms under <code>--trust=0</code>) and <code>zedc profile</code> (Quartz
+          critical-path tracer). <em>Post-optimization-blitz pure-Zed benchmarks will refresh
+          these numbers and charts once the pure-Zed optimization blitz completes.</em>
         </p>
         <div class="hero-cta">
           <a class="btn-primary"
@@ -89,20 +95,20 @@
         </div>
         <div class="metrics-strip" aria-label="Core-0 Hardware-PMU shootout highlights">
           <div class="metric-item">
+            <strong>7.95s &bull; 4.53 MB Self-Host</strong>
+            <span>3.02&times; faster &amp; 5.00&times; smaller vs. stage1 (24.00s / 22.69 MB)</span>
+          </div>
+          <div class="metric-item">
             <strong>7/8 beat gcc -O3 C11</strong>
             <span>0.69&times; wall geomean (verified pre-opt-blitz Core-0 PMU)</span>
           </div>
           <div class="metric-item">
-            <strong>238&ndash;286 KB ELFs</strong>
-            <span>Stripped standalone native binaries (0 compiler symbols, 0 GC)</span>
+            <strong>2,241 Lean 4 proofs</strong>
+            <span>2,241/2,241 axiom-guarded (<code>--trust=0</code>, 0 sorry, 0 custom axioms)</span>
           </div>
           <div class="metric-item">
-            <strong>2,188 Lean 4 proofs</strong>
-            <span>2,188/2,188 axiom-guarded (<code>--trust=0</code>) backing UMP &amp; TCB</span>
-          </div>
-          <div class="metric-item">
-            <strong>Okabe-Ito Pure-Zed SVGs</strong>
-            <span>Zero Seaborn &bull; UMP static Perceus + cross-fn fusion</span>
+            <strong>568 B Pure-Zed ELF64</strong>
+            <span><code>zedc_full</code> native build &bull; 9/9 Cross-OS &times; Cross-ISA CI</span>
           </div>
         </div>
       </section>
@@ -130,6 +136,16 @@
             </thead>
             <tbody>
               <tr>
+                <td><strong>Pure-Zed Self-Compilation (<code>stage2 &rarr; stage3</code>)</strong></td>
+                <td class="bench-win">7.95s (3.02&times; faster) &bull; 4.53 MB (5.00&times; smaller)</td>
+                <td>
+                  Bit-identical SHA-256 fixpoint vs. Cranelift-Speed <code>stage1</code>
+                  (24.00s / 22.69 MB), with Rideau&ndash;Leroy <code>regalloc_verify</code>,
+                  Pettis&ndash;Hansen PGO layout, SIMD tag-window <code>FlatMap</code>, and
+                  radix-16 persistent <code>PMapBTree</code>.
+                </td>
+              </tr>
+              <tr>
                 <td><strong>Core-0 C11 Sweep (8 Benchmarks)</strong></td>
                 <td class="bench-win">7/8 wins &bull; 0.69&times; wall geomean</td>
                 <td>
@@ -142,7 +158,7 @@
                 <td class="bench-win">0 B intermediate heap</td>
                 <td>
                   Static compile-time RC elision, in-place <code>RC == 1</code> reuse, and
-                  cross-function producer-consumer fusion verified by 2,188 Lean 4 theorems.
+                  cross-function producer-consumer fusion verified by 2,241 Lean 4 theorems.
                 </td>
               </tr>
               <tr>
@@ -259,8 +275,10 @@
                 alt="Pure-Zed Okabe-Ito SVG chart of standalone binary sizes" loading="eager">
             </div>
             <figcaption>
-              Core benchmarks compile to 238&ndash;286 KB stripped ELFs (and down to 536 B
-              static-syscall ELFs) with no external runtime or garbage collector.
+              Core benchmarks compile to 238&ndash;286 KB stripped ELFs (and pure-Zed
+              <code>zedc_full</code> native ELF64 <code>build</code> emits down to 568 B
+              standalone <code>x86_64-linux</code> executables) with no external runtime or
+              garbage collector.
             </figcaption>
           </figure>
         </div>

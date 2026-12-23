@@ -30,7 +30,7 @@
           "highlights": [
             "Clean, expression-oriented syntax with explicit loop mutation: private `acc` + trailing `acc'` (Form 3), dot-exposed `.acc` (Form 2), and pure `inst*.method()` struct updates.",
             "Division by zero, out-of-range indexes, and unit mix-ups are caught before your program ever runs.",
-            "Compiles to 238-286 KB stripped ELFs (down to 536 B static-syscall ELF) beating gcc -O3 C11 on 7/8 verified pre-opt-blitz Core-0 benchmarks at 0.69x wall geomean across Linux/macOS/Windows/WASI, plus GPU, HDL, and MCU backends."
+            "Compiles to 238-286 KB stripped ELFs (down to 568 B pure-Zed `zedc_full` native ELF64; `stage2 -> stage3` self-compilation in 7.95s / 4.53 MB stripped) beating gcc -O3 C11 on 7/8 verified pre-opt-blitz Core-0 benchmarks at 0.69x wall geomean across 9/9 Cross-OS × Cross-ISA CI targets, plus GPU, HDL, and MCU backends."
           ],
           "example": {
             "code": "//@control cutoff slider min=0 max=10 step=1 label=\"Score cutoff\"\n//@control bonus checkbox label=\"Add +3 bonus per match\"\n//@output result meter label=\"Total score\" min=0 max=60 unit=\"pts\"\nscoreReading(reading: int, cutoff: int, bonus: bool) -> int {\n  extra = if bonus then 3 else 0;\n  if reading > cutoff then reading * 2 + extra else 0\n}\n\nreadings = [2, 4, 6, 9, 10];\ncutoff = 4;\nbonus = true;\nr = loop i {\n  initial .total = 0;\n  while i < readings.len;\n  val = readings[i];\n  total' = total + scoreReading(reading: val, cutoff:, bonus:);\n};\nr.total",
@@ -277,11 +277,11 @@
           "anchor": "#hello-ports",
           "title": "Programs, Capability Ports & Deterministic Replay",
           "bfsLevel": 1,
-          "summary": "In Zed, side effects never happen behind your back. A program that prints or reads files receives explicit \"ports\" through `main(m: MainArgs)` — every other function is pure, and recording port inputs lets you replay any run bit-for-bit.",
+          "summary": "In Zed, side effects never happen behind your back. A program receives explicit capability \"ports\" through `main(m: MainArgs)` — including I/O, low-overhead nanosecond monotonic timers alongside wall clocks, and immutable value-threaded `Random` (`Random.from_seed` & `Random.system`) — while every other function stays pure and bit-for-bit replayable.",
           "highlights": [
             "A function with no port parameter is guaranteed pure: it cannot print, touch the disk, or use the network.",
-            "Write to standard output with `m.stdout <- \"Hello, Zed!\\n\";` — every port event is explicit and ordered.",
-            "Because all I/O flows through capability ports, deterministic record-and-replay testing needs no mocking framework."
+            "Low-overhead nanosecond monotonic timers (Linux vDSO `CLOCK_MONOTONIC`, macOS `CLOCK_UPTIME_RAW`, Windows 128-bit QPC, WASI `clock_time_get`) sit alongside wall clocks with `0 B` unselected OS adapters.",
+            "Immutable value-threaded `Random`: `Random.from_seed` (deterministic Xoshiro256++ PRNG with `split()`) and `Random.system` (ChaCha20 CSPRNG with continuous NIST SP 800-90B Repetition Count & Adaptive Proportion health monitoring and fail-closed `#insufficientEntropy`/`#entropyHealthFailed`/`#nonCryptoRng` errors)."
           ],
           "example": {
             "code": "//@control greeting select options='\"Hello, Zed!\\n\":Hello, Zed!|\"Ready to build!\\n\":Ready to build!|\"Ports keep I/O explicit.\\n\":Ports keep I/O explicit.' label=\"Message to print\"\n//@output stdout text label=\"Captured stdout\"\n//@output result number label=\"Bytes written\" unit=\"bytes\"\ngreeting = \"Hello, Zed!\\n\";\nm.stdout <- greeting;\ngreeting.byte_len",
@@ -331,11 +331,11 @@
           "anchor": "#numbers-strings",
           "title": "Exact Integers, GPU/CPU Floats, Fractions & Text",
           "bfsLevel": 1,
-          "summary": "Zed spans exact whole numbers (`int`), exact fractions (`rat`), sub-byte integer domains (`u1`, `t1_58`, `i4`, `u4`), all 15 GPU/CPU floating-point formats (`f4e2m1` through `f128`), and UTF-8 text — verified across Linux (`x86_64`/`aarch64`/`riscv64`), macOS, Windows (with Unix-structured paths `/c/...` & `//srv/sh/...`), WASI Preview 1, GPU, HDL, and MCU backends with no external SDK.",
+          "summary": "Zed spans exact whole numbers (`int`), exact fractions (`rat`), sub-byte integer domains (`u1`, `t1_58`, `i4`, `u4`), exact Payne–Hanek `<= 0.5 ULP` elementary math + boundary-only NaN canonicalization, all 15 GPU/CPU floating-point formats (`f4e2m1` through `f128`), and UTF-8 text — passing 9/9 Cross-OS × Cross-ISA CI (Linux/macOS/Windows `x86_64`+`aarch64` with Unix-structured Windows paths `/c/...` & `//srv/sh/...`, QEMU `aarch64`+`riscv64`, `wasm32-wasi`), plus GPU, HDL, and MCU backends with no external SDK.",
           "highlights": [
             "`int` arithmetic never silently wraps around or loses precision, and exact `rat` fractions make `1/10 + 2/10 == 3/10` true.",
-            "Euclidean `mod` always gives a non-negative remainder, and bounded `byte_at`/`char_at` narrow to statically total UTF-8 lookups.",
-            "Native support for 15 GPU/CPU float formats (`f4e2m1`..`f128`), sub-byte ints, and zero-SDK cross-compilation across Linux/macOS/Windows/WASI + GPU/HDL/MCU backends."
+            "Euclidean `mod` gives non-negative remainders, exact Payne–Hanek elementary math holds `<= 0.5 ULP`, and bounded `byte_at`/`char_at` narrow to statically total UTF-8 lookups.",
+            "Native support for 15 GPU/CPU float formats (`f4e2m1`..`f128`), sub-byte ints, `S0` guard tree-shaking, and zero-SDK cross-compilation across 9/9 Cross-OS × Cross-ISA CI + GPU/HDL/MCU backends."
           ],
           "example": {
             "code": "//@control startHour slider min=0 max=23 step=1 label=\"Starting hour\" unit=\"h\"\n//@control shiftHours slider min=-24 max=24 step=1 label=\"Hour shift\" unit=\"h\"\n//@output result number label=\"Wrapped 24h clock time\" unit=\":00\"\nwrapHour(hour: int, delta: int) -> int =\n  (hour + delta) mod 24;\n\nstartHour = 2;\nshiftHours = -5;\nwrapHour(hour: startHour, delta: shiftHours)",
@@ -957,11 +957,11 @@
           "anchor": "#perceus-persistent",
           "title": "Memory Reuse Without a Garbage Collector",
           "bfsLevel": 4,
-          "summary": "UMP static Perceus and cross-function fusion stream multi-stage pipelines in CPU registers with 0 B intermediate heap — and whenever data is stored, static RC elision reuses unique (`rc == 1`) memory in place with no garbage collector.",
+          "summary": "UMP static Perceus and cross-function fusion stream multi-stage pipelines in CPU registers with 0 B intermediate heap — backed by SIMD tag-window `FlatMap` (87.5% load, zero tombstones), radix-16 persistent `PMapBTree`, Pettis–Hansen PGO layout, and static RC elision reusing unique (`rc == 1`) memory in place with no garbage collector.",
           "highlights": [
             "UMP cross-function fusion: chained `produce -> filter -> reduce` pipelines stream elements across function boundaries in registers with 0 B intermediate heap.",
-            "UMP static Perceus: compile-time RC elision removes redundant refcount traffic and recycles unique (`rc == 1`) memory in place at C11 speed.",
-            "Memory is freed the instant its last use finishes: no garbage collector, no lifetime annotations, and no pauses."
+            "UMP static Perceus + fast containers: compile-time RC elision recycles unique (`rc == 1`) memory in place across SIMD tag-window `FlatMap` (87.5% load, zero tombstones) and radix-16 persistent `PMapBTree` at C11 speed.",
+            "Memory is freed the instant its last use finishes: no garbage collector, no lifetime annotations, and no pauses — mechanized across 2,241 zero-trust Lean 4 theorems."
           ],
           "example": {
             "code": "//@control newItem slider min=5 max=50 step=5 label=\"Appended item\"\n//@control keepSnapshot checkbox label=\"Include original snapshot in total\"\n//@output result number label=\"Summed total\"\nsumList(xs: [int]) -> int = xs.foldl(0, (acc, v) -> acc + v);\n\nbase = [10, 20, 30];\nnewItem = 15;\nkeepSnapshot = true;\nnext = base.push(newItem);\nif keepSnapshot then sumList(xs: base) + sumList(xs: next) else sumList(xs: next)",
@@ -1006,11 +1006,11 @@
           "anchor": "#contracts-erased",
           "title": "Contracts That Are Proved, Then Erased",
           "bfsLevel": 4,
-          "summary": "State facts about your functions with `@ensure`, and the compiler must prove them for every possible call. Proved contracts — and `@erased` specification-only declarations — cost nothing at runtime.",
+          "summary": "State facts about your functions with `@ensure`, attach refinement witnesses via `@refines(by:)`, and factor proofs into `S0`-erased `lemma(p)` helpers — the compiler proves them for every possible call and erases them to `0 B` at runtime.",
           "highlights": [
-            "`@ensure(...)` is checked by the compiler for every possible input, not just the ones your tests try.",
+            "`@ensure(...)` and `@refines(by:)` are checked by the compiler for every possible input, not just the ones your tests try.",
             "A contract that cannot be proved stops the build, with a clear explanation.",
-            "`@erased` declarations exist only for specifications and proofs, and take zero bytes in the binary."
+            "`@erased` declarations and `S0`-erased `lemma(p)` helpers exist strictly for specifications and proofs, taking zero bytes in the binary."
           ],
           "example": {
             "code": "//@control x slider min=-50 max=150 step=10 label=\"Input value\"\n//@control lo slider min=0 max=50 step=5 label=\"Lower bound\"\n//@control hi slider min=50 max=100 step=5 label=\"Upper bound\"\n//@output result number label=\"Clamped value\"\n// `@ensure` states a fact the compiler must PROVE for every possible call.\n// Here it follows from the parameter ranges (lo is at most 50, hi at least 50),\n// so the check is discharged while compiling and costs nothing at runtime.\n@ensure(lo <= hi)\nclampTo(x: int, lo: int[0..=50], hi: int[50..=100]) -> int =\n  if x < lo then lo else if x > hi then hi else x;\n\n// `@erased` declarations are for specifications only: 0 bytes in the binary.\n@erased\nstruct AuditTrail { checks: int = 0 }\n\nx = 140;\nlo = 10;\nhi = 90;\nclampTo(x:, lo:, hi:)",
@@ -1093,11 +1093,11 @@
           "anchor": "#interleaved-pe",
           "title": "Universal Partial Evaluation",
           "bfsLevel": 5,
-          "summary": "One universal partial evaluator (`mix`) runs pure Zed code at the earliest moment its inputs are known — folding constants, specializing interpreters via Futamura's first projection, baking `.rodata` tables, and pruning unused runtime code (`--single-core`, `--no-threads`, `--freestanding`) all the way down to a 536 B static-syscall Linux ELF.",
+          "summary": "One universal partial evaluator (`mix`) runs pure Zed code at the earliest moment its inputs are known — folding constants, specializing interpreters via Futamura's first projection, baking `.rodata` tables, erasing 100% of unselected `target_os()` / `target_isa()` / `TargetSpec` branches, strings, and platform adapters to `0 B`, and building pure-Zed `zedc_full` native ELF64 executables down to 568 B.",
           "highlights": [
-            "No separate compile-time dialect: `mix(p, s)` folds constants, precomputes 256-entry `.rodata` tables, and specializes pure interpreters (Futamura's 1st projection).",
-            "536 B static-syscall Linux ELF: when PE folds a program to constant `stdout`/`stderr` writes, `zedc` emits a zero-`libc`, zero-linker 536-byte executable.",
-            "Dead-runtime pruning: `--single-core`, `--no-threads`, and `--freestanding` strip threads, schedulers, and OS hooks to 0 B while full multicore binaries stay `< 1 MB`."
+            "No separate compile-time dialect: `mix(p, s)` folds constants, precomputes 256-entry `.rodata` tables, erases `lemma(p)` proofs at `S0`, and specializes pure interpreters (Futamura's 1st projection).",
+            "Cross-platform `S0` guard tree-shaking: `target_os()`, `target_isa()`, and `TargetSpec` guards erase 100% of unselected OS/ISA branches, strings, and platform adapters to `0 B` per binary.",
+            "568 B pure-Zed native ELF64 `build`: `--single-core`, `--no-threads`, and `--freestanding` strip unused runtime code to `0 B`, emitting standalone `x86_64-linux` executables down to 568 B while full multicore binaries stay `< 1 MB`."
           ],
           "example": {
             "code": "//@control reading slider min=0 max=255 step=1 label=\"Live sensor reading\"\n//@output folded number label=\"brighten(160), folded while compiling\"\n//@output fromTable number label=\"TABLE[reading]: one memory load\"\n//@output direct number label=\"brighten(reading), computed directly\"\n//@output agree badge label=\"Table and direct call agree?\"\n// ONE ordinary pure function. No const-fn dialect, no macros, no build scripts.\nbrighten(x: int[0..=255]) -> int = (x * x) div 255;\n\n// Every input is known here, so the compiler simply runs it: KNOWN is the constant 100.\nKNOWN = brighten(160);\n\n// A 256-entry lookup table, built by the compiler and stored in the read-only\n// data of the binary: zero heap allocation, zero startup cost.\nTABLE = for i in 0..<256 { brighten(i) };\n\nreading = 200;\n.folded = KNOWN;\n.fromTable = TABLE[reading] else #outOfBounds -> @sentinel 0;\n.direct = brighten(reading);\n.agree = fromTable == direct;",
@@ -1122,8 +1122,8 @@
           "bfsLevel": 5,
           "summary": "Zed's optimizer rewrites your math into faster forms — and every rewrite comes with a small certificate that a tiny, independently verified checker confirms before any machine code is produced.",
           "highlights": [
-            "Rewrites like `(x + x) + (x * 0)` → `2 * x` are only accepted with a certificate showing they are equal.",
-            "The tiny-TCB checkers are formally verified in Lean 4 (2,188/2,188 axiom-guarded zero-trust machine-checked theorems under `--trust=0 -DwarningAsError=true`).",
+            "Rewrites like `(x + x) + (x * 0)` → `2 * x` are only accepted with a certificate showing they are equal, and any declined optimization records a structured `OptFallback` entry (`zedc opt-audit`).",
+            "The tiny-TCB checkers are formally verified in Lean 4 (2,241/2,241 axiom-guarded zero-trust machine-checked theorems, 0 `sorry`, 0 custom axioms under `--trust=0 -DwarningAsError=true` — including Rideau–Leroy `regalloc_verify`, boundary-only NaN canonicalization, PLDI-2025 Labeled Union-Find `x = y + c`, and post-link `@stack` SCC certification).",
             "You get aggressive optimization without having to trust thousands of lines of optimizer code."
           ],
           "example": {

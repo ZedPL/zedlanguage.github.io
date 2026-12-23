@@ -5,11 +5,11 @@
   "bfsLevel": 1,
   "anchor": "#hello-ports",
   "title": "Programs, Capability Ports & Deterministic Replay",
-  "summary": "In Zed, side effects never happen behind your back. A program that prints or reads files receives explicit \"ports\" through `main(m: MainArgs)` — every other function is pure, and recording port inputs lets you replay any run bit-for-bit.",
+  "summary": "In Zed, side effects never happen behind your back. A program receives explicit capability \"ports\" through `main(m: MainArgs)` — including I/O, low-overhead nanosecond monotonic timers alongside wall clocks, and immutable value-threaded `Random` (`Random.from_seed` & `Random.system`) — while every other function stays pure and bit-for-bit replayable.",
   "highlights": [
     "A function with no port parameter is guaranteed pure: it cannot print, touch the disk, or use the network.",
-    "Write to standard output with `m.stdout <- \"Hello, Zed!\\n\";` — every port event is explicit and ordered.",
-    "Because all I/O flows through capability ports, deterministic record-and-replay testing needs no mocking framework."
+    "Low-overhead nanosecond monotonic timers (Linux vDSO `CLOCK_MONOTONIC`, macOS `CLOCK_UPTIME_RAW`, Windows 128-bit QPC, WASI `clock_time_get`) sit alongside wall clocks with `0 B` unselected OS adapters.",
+    "Immutable value-threaded `Random`: `Random.from_seed` (deterministic Xoshiro256++ PRNG with `split()`) and `Random.system` (ChaCha20 CSPRNG with continuous NIST SP 800-90B Repetition Count & Adaptive Proportion health monitoring and fail-closed `#insufficientEntropy`/`#entropyHealthFailed`/`#nonCryptoRng` errors)."
   ],
   "prerequisites": [
     "showcase-overview"
@@ -22,7 +22,7 @@
   "sections": [
     {
       "heading": "Explicit Capabilities & Deterministic Replay",
-      "body": "If a function signature has no port parameter, you know immediately that calling it cannot change files, read environment variables, or talk to the network. In a standalone `.zed` file, only the entry point `main(m: MainArgs)` receives the system ports (and here in the playground, `m` is available directly at the top level without boilerplate), so you pass on just the ports each helper really needs. Because every external input arrives through a port, capturing that port log lets you replay any production run deterministically bit-for-bit.",
+      "body": "If a function signature has no port parameter, you know immediately that calling it cannot change files, read environment variables, or talk to the network. In a standalone `.zed` file, only the entry point `main(m: MainArgs)` receives the system ports (and here in the playground, `m` is available directly at the top level without boilerplate), so you pass on just the ports each helper really needs. System clocks expose both wall time and a low-overhead nanosecond monotonic timer (Linux vDSO `CLOCK_MONOTONIC`, macOS `CLOCK_UPTIME_RAW`, Windows 128-bit QPC, WASI `clock_time_get`), while randomness uses an immutable value-threaded `Random` object (`Random.from_seed` deterministic Xoshiro256++ with `split()`, or `Random.system` ChaCha20 CSPRNG with continuous NIST SP 800-90B Repetition Count & Adaptive Proportion entropy health tests and fail-closed `#insufficientEntropy`/`#entropyHealthFailed`/`#nonCryptoRng` errors). Because every external input arrives through a port, capturing that port log lets you replay any production run deterministically bit-for-bit.",
       "keyPoints": [
         "Use `m.stdout <- text;` to write UTF-8 text to standard output. Writes happen in exactly the order you wrote them.",
         "Pure helpers (like `estimateBytes` in the second tab) do not take `MainArgs` at all.",

@@ -5,11 +5,11 @@
   "bfsLevel": 4,
   "anchor": "#contracts-erased",
   "title": "Contracts That Are Proved, Then Erased",
-  "summary": "State facts about your functions with `@ensure`, and the compiler must prove them for every possible call. Proved contracts — and `@erased` specification-only declarations — cost nothing at runtime.",
+  "summary": "State facts about your functions with `@ensure`, attach refinement witnesses via `@refines(by:)`, and factor proofs into `S0`-erased `lemma(p)` helpers — the compiler proves them for every possible call and erases them to `0 B` at runtime.",
   "highlights": [
-    "`@ensure(...)` is checked by the compiler for every possible input, not just the ones your tests try.",
+    "`@ensure(...)` and `@refines(by:)` are checked by the compiler for every possible input, not just the ones your tests try.",
     "A contract that cannot be proved stops the build, with a clear explanation.",
-    "`@erased` declarations exist only for specifications and proofs, and take zero bytes in the binary."
+    "`@erased` declarations and `S0`-erased `lemma(p)` helpers exist strictly for specifications and proofs, taking zero bytes in the binary."
   ],
   "prerequisites": [
     "showcase-units-security",

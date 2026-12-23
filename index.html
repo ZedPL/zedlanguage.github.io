@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zed Programming Language — Live Documentation &amp; Interactive Playground</title>
   <meta name="description" content="Zed: a pure expression language with proved acyclic
-    dependency graphs, UMP static Perceus, cross-function fusion, 2,188 zero-trust Lean 4
-    theorems, three binaries (zedc, zedi, zedsh) across 15 install channels, and verified
-    pre-opt-blitz Core-0 benchmarks beating gcc -O3 C11 on 7/8 workloads at 0.69x wall geomean.">
+    dependency graphs, UMP static Perceus, cross-function fusion, 2,241 zero-trust Lean 4
+    theorems, multi-call binaries (zedc, zedi, zedsh) across 16 install channels (including
+    Omarchy &amp; Arch Linux), 7.95s pure-Zed self-compilation, 9/9 Cross-OS x Cross-ISA CI,
+    and verified pre-opt-blitz Core-0 benchmarks beating gcc -O3 C11 on 7/8 workloads at
+    0.69x wall geomean.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -70,17 +72,23 @@
           Zed is a friendly, expression-oriented language built on two superpowers:
           <strong>every program is a statically proved acyclic dependency graph</strong>, and
           <strong>any pure code can run at compile time</strong> whenever its inputs are known.
-          Shipping three signed binaries &mdash; <strong><code>zedc</code></strong> (compiler,
+          Shipping multi-call signed binaries &mdash; <strong><code>zedc</code></strong> (compiler,
           LSP, 20-tool MCP), <strong><code>zedi</code></strong> (&ldquo;Jedi&rdquo; interpreter,
           JIT runner, REPL), and <strong><code>zedsh</code></strong> (shell) &mdash; across
-          <strong>15 cross-platform installation channels</strong>, Zed delivers
-          <strong>7/8 verified pre-opt-blitz Core-0 benchmarks beating <code>gcc -O3</code>
-          C11 at 0.69&times; wall geomean</strong> in <strong>238&ndash;286 KB stripped
-          ELFs</strong> (down to a <strong>536 B static-syscall ELF</strong>) across Linux
-          (<code>x86_64</code>/<code>aarch64</code>/<code>riscv64</code>), macOS, Windows
-          (with Unix-structured <code>/c/...</code> &amp; <code>//srv/sh/...</code> paths),
-          WASI Preview 1, GPU (CUDA/SPIR-V), HDL (SystemVerilog/FIRRTL), and MCU
-          (ARM/RISC-V) backends.
+          <strong>16 cross-platform installation channels</strong> (including <strong>Omarchy
+          &amp; Arch Linux</strong> via direct <code>pacman</code> repo &amp;
+          <code>omacom/omarchy-pkgs</code>), Zed self-compiles <code>stage2 &rarr; stage3</code>
+          in <strong>7.95s</strong> (<strong>3.02&times; faster</strong> &amp;
+          <strong>5.00&times; smaller</strong> at <strong>4.53 MB</strong> stripped vs.
+          Cranelift-Speed <code>stage1</code> 24.00s / 22.69 MB, bit-identical SHA-256), emits
+          pure-Zed <code>zedc_full</code> native ELF64 binaries down to <strong>568 B</strong>
+          (with <strong>7/8 verified pre-opt-blitz Core-0 benchmarks beating <code>gcc -O3</code>
+          C11 at 0.69&times; wall geomean</strong> in 238&ndash;286 KB ELFs), and passes
+          <strong>9/9 Cross-OS &times; Cross-ISA CI</strong> (Linux/macOS/Windows
+          <code>x86_64</code>+<code>aarch64</code> with Unix-structured Windows paths
+          <code>/c/...</code> &amp; <code>//srv/sh/...</code>, QEMU
+          <code>aarch64</code>+<code>riscv64</code>, <code>wasm32-wasi</code>) plus GPU
+          (CUDA/SPIR-V), HDL (SystemVerilog/FIRRTL), and MCU (ARM/RISC-V) backends.
         </p>
         <div class="hero-cta">
           <a class="btn-primary" href="#showcase-overview">Start the Interactive Tour &rarr;</a>
@@ -90,20 +98,20 @@
         </div>
         <div class="metrics-strip" aria-label="Verified compiler and benchmark highlights">
           <div class="metric-item">
-            <strong>7/8 beat gcc -O3 C11</strong>
-            <span>0.69&times; wall geomean (pre-opt-blitz PMU) &bull; 238&ndash;286 KB ELFs</span>
+            <strong>7.95s &bull; 4.53 MB Self-Host</strong>
+            <span>3.02&times; faster &amp; 5.00&times; smaller vs. stage1 (SHA-256 identical)</span>
           </div>
           <div class="metric-item">
-            <strong>2,188 Lean 4 theorems</strong>
-            <span>2,188/2,188 axiom-guarded proofs under <code>--trust=0</code></span>
+            <strong>2,241 Lean 4 theorems</strong>
+            <span>2,241/2,241 axiom-guarded (<code>--trust=0</code>, 0 sorry, 0 custom axioms)</span>
           </div>
           <div class="metric-item">
             <strong>zedc &bull; zedi &bull; zedsh</strong>
-            <span>15 install channels &bull; UMP Perceus &amp; cross-fn fusion (0 B heap)</span>
+            <span>16 channels (incl. Omarchy/Arch) &bull; 9/9 Cross-OS &times; Cross-ISA CI</span>
           </div>
           <div class="metric-item">
-            <strong>20-Tool MCP &amp; RP-DAG LSP</strong>
-            <span>AST search (<code>--ast-match</code>) &bull; Okabe-Ito Pure-Zed SVGs</span>
+            <strong>7/8 beat gcc -O3 C11</strong>
+            <span>0.69&times; wall geomean (pre-opt-blitz PMU) &bull; down to 568 B ELF64</span>
           </div>
         </div>
       </div>
@@ -174,9 +182,11 @@
                 and <code>hvp</code> with units.
               </li>
               <li>
-                <a href="#interleaved-pe">238&ndash;286 KB stripped ELFs</a>:
-                <code>--single-core</code>, <code>--no-threads</code>, and
-                <code>--freestanding</code> prune unused runtime code down to 536 B.
+                <a href="#interleaved-pe">Cross-platform guard tree-shaking &amp; 568 B ELFs</a>:
+                <code>S0</code> folding of <code>target_os()</code> / <code>target_isa()</code> /
+                <code>TargetSpec</code> erases 100% of unselected OS/ISA branches, strings, and
+                adapters to <code>0 B</code>, with pure-Zed <code>zedc_full</code> native ELF64
+                <code>build</code> down to <strong>568 B</strong>.
               </li>
             </ul>
           </article>
@@ -276,41 +286,50 @@
             <span class="feature-cta">Explore failure-as-data &rarr;</span>
           </a>
           <a class="feature-card" href="#showcase-units-security">
-            <span class="feature-step">3. Units &amp; security</span>
-            <h3>Physical Units, Ports &amp; @cryptosafe</h3>
+            <span class="feature-step">3. Units, timers, Random &amp; security</span>
+            <h3>Physical Units, Timers, <code>Random</code> &amp; <code>@cryptosafe</code></h3>
             <p>
-              SI &amp; affine units checked statically, explicit I/O ports for deterministic
-              replay, and branch-free <code>@cryptosafe</code> secrets.
+              SI &amp; affine units, low-overhead nanosecond monotonic timers (vDSO
+              <code>CLOCK_MONOTONIC</code>, <code>CLOCK_UPTIME_RAW</code>, 128-bit QPC, WASI
+              <code>clock_time_get</code>), immutable value-threaded <code>Random</code>
+              (<code>Random.from_seed</code> Xoshiro256++ <code>split()</code> +
+              <code>Random.system</code> NIST SP 800-90B ChaCha20 CSPRNG), and branch-free
+              <code>@cryptosafe</code> secrets.
             </p>
             <span class="feature-cta">Explore units &amp; security &rarr;</span>
           </a>
           <a class="feature-card" href="#perceus-persistent">
             <span class="feature-step">4. Zero-RAM pipelines</span>
-            <h3>UMP Static Perceus &amp; Cross-Fn Fusion</h3>
+            <h3>UMP Static Perceus, SIMD <code>FlatMap</code> &amp; Fusion</h3>
             <p>
-              Static RC elision, cross-function zero-alloc fusion with inline
-              <em>Show values</em>, bijective maps (<code>K &lt;-&gt; V</code>), and lossless
+              Static RC elision, cross-function zero-alloc fusion, SIMD tag-window
+              <code>FlatMap</code> (87.5% load, zero tombstones) &amp; radix-16 persistent
+              <code>PMapBTree</code>, bijective maps (<code>K &lt;-&gt; V</code>), and lossless
               <code>struct ... grammar</code> codecs.
             </p>
             <span class="feature-cta">Explore fusion &amp; Perceus &rarr;</span>
           </a>
           <a class="feature-card" href="#indexed-families">
             <span class="feature-step">5. Parallelism &amp; calculus</span>
-            <h3>Wavefront DP, Calculus &amp; AD</h3>
+            <h3>Wavefront DP, Exact Math &amp; AD</h3>
             <p>
               Auto-parallelized anti-diagonal wavefronts, <code>&gt;&lt;</code> /
-              <code>scan</code> reductions, and built-in <code>derivative</code>,
-              <code>integral</code>, <code>grad</code>, <code>jvp</code>, <code>vjp</code>,
-              and <code>hvp</code>.
+              <code>scan</code> reductions, exact Payne&ndash;Hanek <code>&le; 0.5 ULP</code>
+              elementary math + boundary-only NaN canonicalization, and built-in
+              <code>derivative</code>, <code>integral</code>, <code>grad</code>,
+              <code>jvp</code>, <code>vjp</code>, and <code>hvp</code>.
             </p>
             <span class="feature-cta">Explore wavefront DP &amp; AD &rarr;</span>
           </a>
           <a class="feature-card" href="#interleaved-pe">
             <span class="feature-step">6. Specialization &amp; proofs</span>
-            <h3>Unified PE, 2,188 Lean Proofs &amp; Cross-OS/ISA</h3>
+            <h3>Unified PE, 2,241 Lean Proofs &amp; 9/9 CI</h3>
             <p>
-              Futamura specialization, 2,188/2,188 axiom-guarded Lean 4 theorems, Rattle/Rain
-              proof/cache/opt-audit tooling, and Linux/macOS/Windows/WASI + GPU/HDL/MCU backends.
+              <code>S0</code> guard tree-shaking, <code>@refines(by:)</code> +
+              <code>S0</code>-erased <code>lemma(p)</code>, 2,241/2,241 axiom-guarded Lean 4
+              theorems (Rideau&ndash;Leroy <code>regalloc_verify</code>, PLDI-2025 Labeled
+              Union-Find, post-link <code>@stack</code> SCC), Pettis&ndash;Hansen PGO, and
+              9/9 Cross-OS &times; Cross-ISA CI.
             </p>
             <span class="feature-cta">Explore partial evaluation &rarr;</span>
           </a>
@@ -326,16 +345,21 @@
         </div>
         <div class="ecosystem-grid">
           <div class="eco-card">
-            <h3>Three Binaries (<code>zedc</code>, <code>zedi</code>, <code>zedsh</code>) &amp; 15 Install Channels</h3>
+            <h3>Multi-Call Binaries (<code>zedc</code>, <code>zedi</code>, <code>zedsh</code>) &amp; 16 Install Channels</h3>
             <p>
-              Package <strong><code>zedpl</code></strong> ships <strong><code>zedc</code></strong>
-              (compiler, formatter, AST search, proof/cache/opt-audit, RP-DAG LSP, 20-tool MCP),
+              Package <strong><code>zedpl</code></strong> ships multi-call <strong><code>zedc</code></strong>
+              (compiler, formatter, AST search, proof/cache/opt-audit, VOPR <code>sim</code>,
+              Quartz <code>profile</code>, RP-DAG LSP, 20-tool MCP),
               <strong><code>zedi</code></strong> (&ldquo;Jedi&rdquo; &mdash; interpreter, JIT
               script runner, interactive REPL), and <strong><code>zedsh</code></strong> (shell with
               single-stream <code>|</code> pipes &amp; <code>with prop: val</code> routing) across
-              <strong>15 cross-platform installation channels</strong> (macOS Developer ID
+              <strong>16 cross-platform installation channels</strong> (macOS Developer ID
               <code>org.zedpl.*</code> notarized, Windows Authenticode signed, SLSA provenance):
-              Homebrew, Scoop, WinGet, Chocolatey, AUR, COPR, APT/RPM (<code>.deb</code>/<code>.rpm</code>),
+              Homebrew, Scoop, WinGet, Chocolatey, <strong>Omarchy &amp; Arch Linux
+              (<code>zedpl-bin</code> direct <code>pacman</code> repo at
+              <code>https://zedpl.org/arch/$arch</code> + <code>omacom/omarchy-pkgs</code> recipe
+              for <code>omarchy pkg add zedpl-bin</code>)</strong>, Arch AUR <em>(deferred/paused
+              while AUR sign-ups remain closed)</em>, COPR, APT/RPM (<code>.deb</code>/<code>.rpm</code>),
               Nix flake, npm (<code>@zedpl/cli</code>), PyPI (<code>zedpl</code>), mise/asdf,
               Docker/GHCR, <code>curl</code>/PowerShell installers, VS Code Marketplace
               (<code>zedpl.zed-language-server</code>), and GitHub Releases.
@@ -344,38 +368,42 @@
 curl -fsSL https://zedpl.org/install.sh | sh
 # irm https://zedpl.org/install.ps1 | iex
 
-# Package managers (also Scoop, Chocolatey, AUR, COPR, .deb/.rpm, Nix, mise/asdf, GHCR)
+# Package managers (16 channels: Homebrew, Omarchy/Arch pacman, WinGet, Scoop, Choco, COPR, ...)
+omarchy pkg add zedpl-bin       # Omarchy (omacom/omarchy-pkgs) | Arch pacman: https://zedpl.org/arch/$arch
 brew install zedpl/tap/zedpl    # or: winget install ZedPL.Zed
 npm install -g @zedpl/cli       # or: uv tool install zedpl
 
-# Run scripts &amp; shell pipelines, cross-compile, search ASTs, or launch MCP/LSP
+# Run scripts &amp; shell pipelines, cross-compile, search ASTs, profile, or launch MCP/LSP
 zedi hello.zed                  # JIT default (--interp for pure interpreter; zedi for REPL)
 zedsh -c '`ls` with stderr: #drop | `wc`["-l"] with stderr: #drop =&gt; n; n'
 zedc build --opt release --target aarch64-macos app.zed -o app-mac
 zedc query --root . --dot-assign --json --ast-match '$expr else ${tag:atom} -&gt; $val'
+zedc profile app.zed            # Quartz critical-path tracer (also: zedc sim, zedc opt-audit)
 zedc mcp --root .               # 20-tool LSP-backed MCP 2024-11-05 server</code></pre>
             <p>
               <strong>20-tool <code>zedc mcp</code></strong> exposes 7 core compiler/skill tools +
               <strong>13 <code>lsp_*</code> semantic tools</strong> (including
               <code>lsp_ast_match</code> with conflict-free <code>${var:kind}</code> slots &amp;
-              JSON span maps), backed by the <strong>RP-DAG incremental LSP file watcher</strong>
-              (dirty-cone transitive closure recomputation for changed vs. unchanged dynamic
-              inputs) and Rattle/Rain audit tools (<code>zedc proof --audit</code>,
+              JSON span maps), backed by native <strong>RP-DAG dynamic-input dirty-cone LSP AST
+              splicing</strong> and Rattle/Rain audit tools (<code>zedc proof --audit</code>,
               <code>zedc kernel-gate</code>, <code>zedc cache</code>,
-              <code>zedc opt-audit</code>, <code>zedc sim</code>).
+              <code>zedc opt-audit</code>, <code>zedc sim</code>, <code>zedc profile</code>).
             </p>
           </div>
           <div class="eco-card">
-            <h3>Verified Cross-OS &times; Cross-ISA, Repos &amp; Editor Support</h3>
+            <h3>9/9 Cross-OS &times; Cross-ISA CI, Repos &amp; Editor Support</h3>
             <p>
-              Verified on <strong>Linux</strong> (<code>x86_64</code>, <code>aarch64</code>,
-              <code>riscv64</code> native + QEMU), <strong>macOS</strong> (<code>x86_64</code>,
-              <code>aarch64</code>), <strong>Windows</strong> (<code>x86_64</code>,
-              <code>aarch64</code> with bidirectional Unix-structured paths <code>/c/...</code>
-              &amp; <code>//srv/sh/...</code>), and <strong>WASI Preview 1</strong>
-              (<code>wasm32-wasip1</code>), alongside <strong>GPU</strong> (CUDA PTX / Vulkan
-              SPIR-V), pure-Zed <strong>HDL</strong> (SystemVerilog / FIRRTL), and
-              <strong>MCU</strong> (ARM Cortex-M / RISC-V RV32IMAC / AVR8) backend packages.
+              Passing <strong>9/9 Cross-OS &times; Cross-ISA CI</strong> across
+              <strong>Linux</strong> (<code>x86_64</code>, <code>aarch64</code>),
+              <strong>macOS</strong> (<code>x86_64</code>, <code>aarch64</code>),
+              <strong>Windows</strong> (<code>x86_64</code>, <code>aarch64</code> with bidirectional
+              Unix-structured paths <code>/c/...</code> &amp; <code>//srv/sh/...</code>),
+              <strong>QEMU</strong> (<code>aarch64</code>, <code>riscv64</code>), and
+              <strong>WASI Preview 1</strong> (<code>wasm32-wasi</code>) &mdash; with
+              <code>S0</code> guard tree-shaking erasing 100% of unselected OS/ISA branches, strings,
+              and platform adapters to <code>0 B</code> &mdash; alongside <strong>GPU</strong>
+              (CUDA PTX / Vulkan SPIR-V), pure-Zed <strong>HDL</strong> (SystemVerilog / FIRRTL),
+              and <strong>MCU</strong> (ARM Cortex-M / RISC-V RV32IMAC / AVR8) backend packages.
             </p>
             <ul class="eco-links">
               <li>
