@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zed Benchmarks — Cross-Language Performance &amp; Hardware PMU Charts</title>
   <meta name="description" content="Core-0 hardware-PMU pure-Zed Okabe-Ito libzed.charting
-    SVGs (zero Seaborn): 7/8 Core-0 benchmarks beating gcc -O3 C11 at 0.69x wall geomean,
-    238-286 KB stripped ELFs, and UMP static Perceus + cross-function fusion.">
+    SVGs (zero Seaborn): verified pre-opt-blitz baselines beating gcc -O3 C11 on 7/8 Core-0
+    benchmarks at 0.69x wall geomean, 238-286 KB stripped ELFs, 2,188 zero-trust Lean 4
+    theorems, and UMP static Perceus + cross-function fusion.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -39,7 +40,7 @@
         <a class="nav-link" href="https://github.com/ZedPL/zedc/tree/main/design"
           target="_blank" rel="noopener noreferrer">Design Spec</a>
         <a class="nav-link"
-          href="https://marketplace.visualstudio.com/items?itemName=zedpl.zed"
+          href="https://marketplace.visualstudio.com/items?itemName=zedpl.zed-language-server"
           target="_blank" rel="noopener noreferrer">VS Code</a>
         <a class="nav-link" href="https://zedpl.org/"
           target="_blank" rel="noopener noreferrer">zedpl.org</a>
@@ -70,10 +71,13 @@
           pinned Core-0 Linux <code>perf_event_open</code> runs in
           <a href="https://github.com/ZedPL/zed-benchmarks"
             target="_blank" rel="noopener noreferrer">ZedPL/zed-benchmarks</a>.
-          Zed beats <code>gcc -O3</code> C11 on <strong>7/8 Core-0 benchmarks at 0.69&times;
-          wall geomean</strong>, compiles to <strong>238&ndash;286 KB stripped ELFs</strong>,
-          and verifies optimizer &amp; tiny-TCB soundness with <strong>1,520+ zero-trust Lean 4
-          theorems</strong>.
+          On verified pre-optimization-blitz baselines, Zed beats <code>gcc -O3</code> C11 on
+          <strong>7/8 Core-0 benchmarks at 0.69&times; wall geomean</strong>, compiles to
+          <strong>238&ndash;286 KB stripped ELFs</strong>, and verifies optimizer &amp; tiny-TCB
+          soundness with <strong>2,188 zero-trust Lean 4 theorems</strong> (<code>2,188/2,188</code>
+          axiom-guarded under <code>--trust=0</code>). <em>Post-optimization-blitz pure-Zed
+          benchmarks will refresh these numbers and charts once the pure-Zed optimization blitz
+          completes.</em>
         </p>
         <div class="hero-cta">
           <a class="btn-primary"
@@ -86,15 +90,15 @@
         <div class="metrics-strip" aria-label="Core-0 Hardware-PMU shootout highlights">
           <div class="metric-item">
             <strong>7/8 beat gcc -O3 C11</strong>
-            <span>0.69&times; wall geomean on pinned Core-0 Hardware PMU</span>
+            <span>0.69&times; wall geomean (verified pre-opt-blitz Core-0 PMU)</span>
           </div>
           <div class="metric-item">
             <strong>238&ndash;286 KB ELFs</strong>
             <span>Stripped standalone native binaries (0 compiler symbols, 0 GC)</span>
           </div>
           <div class="metric-item">
-            <strong>1,520+ Lean 4 proofs</strong>
-            <span>Zero-trust theorems (<code>--trust=0</code>) backing UMP &amp; TCB</span>
+            <strong>2,188 Lean 4 proofs</strong>
+            <span>2,188/2,188 axiom-guarded (<code>--trust=0</code>) backing UMP &amp; TCB</span>
           </div>
           <div class="metric-item">
             <strong>Okabe-Ito Pure-Zed SVGs</strong>
@@ -106,9 +110,9 @@
       <section class="bench-section" aria-labelledby="scorecard-heading">
         <div class="section-head">
           <div>
-            <span class="topic-kicker">Verified Core-0 Hardware-PMU Shootouts</span>
+            <span class="topic-kicker">Verified Pre-Opt-Blitz Core-0 Hardware-PMU Shootouts</span>
             <h2 id="scorecard-heading">
-              Pre-v0.0.1 Highlight Scorecard (vs. <code>gcc -O3</code> C11 / Jolt C++)
+              Verified Baseline Scorecard (vs. <code>gcc -O3</code> C11 / Jolt C++)
             </h2>
           </div>
           <a class="section-link"
@@ -138,7 +142,7 @@
                 <td class="bench-win">0 B intermediate heap</td>
                 <td>
                   Static compile-time RC elision, in-place <code>RC == 1</code> reuse, and
-                  cross-function producer-consumer fusion verified by 1,520+ Lean 4 theorems.
+                  cross-function producer-consumer fusion verified by 2,188 Lean 4 theorems.
                 </td>
               </tr>
               <tr>

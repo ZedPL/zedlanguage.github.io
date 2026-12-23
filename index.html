@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zed Programming Language — Live Documentation &amp; Interactive Playground</title>
   <meta name="description" content="Zed: a pure expression language with proved acyclic
-    dependency graphs, UMP static Perceus, cross-function fusion, 1,520+ zero-trust Lean 4
-    theorems, and 7/8 Core-0 benchmarks beating gcc -O3 C11 at 0.69x wall geomean.">
+    dependency graphs, UMP static Perceus, cross-function fusion, 2,188 zero-trust Lean 4
+    theorems, three binaries (zedc, zedi, zedsh) across 15 install channels, and verified
+    pre-opt-blitz Core-0 benchmarks beating gcc -O3 C11 on 7/8 workloads at 0.69x wall geomean.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -41,7 +42,7 @@
           target="_blank" rel="noopener noreferrer">Design Spec</a>
         <a class="nav-pill" href="benchmarks.html">Benchmarks</a>
         <a class="nav-link"
-          href="https://marketplace.visualstudio.com/items?itemName=zedpl.zed"
+          href="https://marketplace.visualstudio.com/items?itemName=zedpl.zed-language-server"
           target="_blank" rel="noopener noreferrer">VS Code</a>
         <a class="nav-link" href="https://github.com/ZedPL/zedc"
           target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -69,11 +70,17 @@
           Zed is a friendly, expression-oriented language built on two superpowers:
           <strong>every program is a statically proved acyclic dependency graph</strong>, and
           <strong>any pure code can run at compile time</strong> whenever its inputs are known.
-          Together they deliver <strong>7/8 Core-0 benchmarks beating <code>gcc -O3</code>
+          Shipping three signed binaries &mdash; <strong><code>zedc</code></strong> (compiler,
+          LSP, 20-tool MCP), <strong><code>zedi</code></strong> (&ldquo;Jedi&rdquo; interpreter,
+          JIT runner, REPL), and <strong><code>zedsh</code></strong> (shell) &mdash; across
+          <strong>15 cross-platform installation channels</strong>, Zed delivers
+          <strong>7/8 verified pre-opt-blitz Core-0 benchmarks beating <code>gcc -O3</code>
           C11 at 0.69&times; wall geomean</strong> in <strong>238&ndash;286 KB stripped
-          ELFs</strong> (down to a <strong>536 B static-syscall ELF</strong>) across 6 native
-          targets + WASI &mdash; with UMP static Perceus, cross-function fusion, exact types,
-          physical units, built-in calculus &amp; AD, and lossless binary grammars.
+          ELFs</strong> (down to a <strong>536 B static-syscall ELF</strong>) across Linux
+          (<code>x86_64</code>/<code>aarch64</code>/<code>riscv64</code>), macOS, Windows
+          (with Unix-structured <code>/c/...</code> &amp; <code>//srv/sh/...</code> paths),
+          WASI Preview 1, GPU (CUDA/SPIR-V), HDL (SystemVerilog/FIRRTL), and MCU
+          (ARM/RISC-V) backends.
         </p>
         <div class="hero-cta">
           <a class="btn-primary" href="#showcase-overview">Start the Interactive Tour &rarr;</a>
@@ -84,19 +91,19 @@
         <div class="metrics-strip" aria-label="Verified compiler and benchmark highlights">
           <div class="metric-item">
             <strong>7/8 beat gcc -O3 C11</strong>
-            <span>0.69&times; wall geomean on Core-0 PMU &bull; 238&ndash;286 KB stripped ELFs</span>
+            <span>0.69&times; wall geomean (pre-opt-blitz PMU) &bull; 238&ndash;286 KB ELFs</span>
           </div>
           <div class="metric-item">
-            <strong>1,520+ Lean 4 theorems</strong>
-            <span>Zero-trust machine-checked proofs under <code>--trust=0</code></span>
+            <strong>2,188 Lean 4 theorems</strong>
+            <span>2,188/2,188 axiom-guarded proofs under <code>--trust=0</code></span>
           </div>
           <div class="metric-item">
-            <strong>UMP Static Perceus</strong>
-            <span>Cross-fn fusion (0 B heap) &bull; in-place <code>RC == 1</code> reuse</span>
+            <strong>zedc &bull; zedi &bull; zedsh</strong>
+            <span>15 install channels &bull; UMP Perceus &amp; cross-fn fusion (0 B heap)</span>
           </div>
           <div class="metric-item">
-            <strong>Okabe-Ito Pure-Zed SVGs</strong>
-            <span>Zero Seaborn &bull; 6 native + WASI &amp; 19-tool <code>zedc mcp</code></span>
+            <strong>20-Tool MCP &amp; RP-DAG LSP</strong>
+            <span>AST search (<code>--ast-match</code>) &bull; Okabe-Ito Pure-Zed SVGs</span>
           </div>
         </div>
       </div>
@@ -259,10 +266,12 @@
           </a>
           <a class="feature-card" href="#failure-as-data">
             <span class="feature-step">2. Safe by construction</span>
-            <h3>Failure-as-Data &amp; Exact Ranges</h3>
+            <h3>Failure-as-Data, <code>@sentinel</code> &amp; Exact Ranges</h3>
             <p>
-              Handle every failure atom in one single-<code>else</code> clause with exact
-              integer ranges like <code>int[0..=100]</code> &mdash; no hidden exceptions.
+              Rewrite to disjoint domain atoms (<code>else #notFound -&gt; #userNotFound</code>),
+              mark intentional in-domain defaults with single or double-ended
+              <code>@sentinel</code>, and use statically total bounded
+              <code>byte_at</code>/<code>char_at</code> &mdash; zero silent swallowers.
             </p>
             <span class="feature-cta">Explore failure-as-data &rarr;</span>
           </a>
@@ -298,10 +307,10 @@
           </a>
           <a class="feature-card" href="#interleaved-pe">
             <span class="feature-step">6. Specialization &amp; proofs</span>
-            <h3>Unified PE, 1,520+ Lean Proofs &amp; 6+1 Targets</h3>
+            <h3>Unified PE, 2,188 Lean Proofs &amp; Cross-OS/ISA</h3>
             <p>
-              Futamura interpreter specialization, 1,520+ zero-trust Lean 4 theorems, and
-              238&ndash;286 KB stripped ELFs (down to 536 B) across 6 native targets + WASI.
+              Futamura specialization, 2,188/2,188 axiom-guarded Lean 4 theorems, Rattle/Rain
+              proof/cache/opt-audit tooling, and Linux/macOS/Windows/WASI + GPU/HDL/MCU backends.
             </p>
             <span class="feature-cta">Explore partial evaluation &rarr;</span>
           </a>
@@ -317,30 +326,61 @@
         </div>
         <div class="ecosystem-grid">
           <div class="eco-card">
-            <h3>One Command-Line Tool, 6 Native Targets + WASI</h3>
+            <h3>Three Binaries (<code>zedc</code>, <code>zedi</code>, <code>zedsh</code>) &amp; 15 Install Channels</h3>
             <p>
-              A single <code>zedc</code> binary formats, checks, runs, and cross-compiles to 6
-              native targets &mdash; Linux, macOS, and Windows (<code>x86_64</code> &amp;
-              <code>aarch64</code>) &mdash; plus <code>wasm32-wasi</code> with no external SDK.
+              Package <strong><code>zedpl</code></strong> ships <strong><code>zedc</code></strong>
+              (compiler, formatter, AST search, proof/cache/opt-audit, RP-DAG LSP, 20-tool MCP),
+              <strong><code>zedi</code></strong> (&ldquo;Jedi&rdquo; &mdash; interpreter, JIT
+              script runner, interactive REPL), and <strong><code>zedsh</code></strong> (shell with
+              single-stream <code>|</code> pipes &amp; <code>with prop: val</code> routing) across
+              <strong>15 cross-platform installation channels</strong> (macOS Developer ID
+              <code>org.zedpl.*</code> notarized, Windows Authenticode signed, SLSA provenance):
+              Homebrew, Scoop, WinGet, Chocolatey, AUR, COPR, APT/RPM (<code>.deb</code>/<code>.rpm</code>),
+              Nix flake, npm (<code>@zedpl/cli</code>), PyPI (<code>zedpl</code>), mise/asdf,
+              Docker/GHCR, <code>curl</code>/PowerShell installers, VS Code Marketplace
+              (<code>zedpl.zed-language-server</code>), and GitHub Releases.
             </p>
-            <pre class="cli-snippet"><code>zedc run hello.zed
+            <pre class="cli-snippet"><code># Universal SHA-256-verified installers (Linux/macOS &amp; Windows PowerShell)
+curl -fsSL https://zedpl.org/install.sh | sh
+# irm https://zedpl.org/install.ps1 | iex
+
+# Package managers (also Scoop, Chocolatey, AUR, COPR, .deb/.rpm, Nix, mise/asdf, GHCR)
+brew install zedpl/tap/zedpl    # or: winget install ZedPL.Zed
+npm install -g @zedpl/cli       # or: uv tool install zedpl
+
+# Run scripts &amp; shell pipelines, cross-compile, search ASTs, or launch MCP/LSP
+zedi hello.zed                  # JIT default (--interp for pure interpreter; zedi for REPL)
+zedsh -c '`ls` with stderr: #drop | `wc`["-l"] with stderr: #drop =&gt; n; n'
 zedc build --opt release --target aarch64-macos app.zed -o app-mac
-zedc build --opt release --target x86_64-windows --single-core app.zed -o app.exe
-zedc build --opt release --target wasm32-wasi --no-threads app.zed -o app.wasm
-zedc mcp --root .  # LSP-backed MCP 2024-11-05 server (19 tools)</code></pre>
+zedc query --root . --dot-assign --json --ast-match '$expr else ${tag:atom} -&gt; $val'
+zedc mcp --root .               # 20-tool LSP-backed MCP 2024-11-05 server</code></pre>
             <p>
-              Native <code>zedc mcp</code> speaks MCP <code>2024-11-05</code> over stdio with
-              <strong>19 tools</strong> (7 core compiler/skill tools + <strong>12
-              <code>lsp_*</code> semantic tools</strong>) plus <code>resources/*</code> and
-              <code>prompts/*</code> serving <code>design/ZED_AUTHORING_PROMPT.md</code>.
+              <strong>20-tool <code>zedc mcp</code></strong> exposes 7 core compiler/skill tools +
+              <strong>13 <code>lsp_*</code> semantic tools</strong> (including
+              <code>lsp_ast_match</code> with conflict-free <code>${var:kind}</code> slots &amp;
+              JSON span maps), backed by the <strong>RP-DAG incremental LSP file watcher</strong>
+              (dirty-cone transitive closure recomputation for changed vs. unchanged dynamic
+              inputs) and Rattle/Rain audit tools (<code>zedc proof --audit</code>,
+              <code>zedc kernel-gate</code>, <code>zedc cache</code>,
+              <code>zedc opt-audit</code>, <code>zedc sim</code>).
             </p>
           </div>
           <div class="eco-card">
-            <h3>Repositories, Community &amp; Editor Support</h3>
+            <h3>Verified Cross-OS &times; Cross-ISA, Repos &amp; Editor Support</h3>
+            <p>
+              Verified on <strong>Linux</strong> (<code>x86_64</code>, <code>aarch64</code>,
+              <code>riscv64</code> native + QEMU), <strong>macOS</strong> (<code>x86_64</code>,
+              <code>aarch64</code>), <strong>Windows</strong> (<code>x86_64</code>,
+              <code>aarch64</code> with bidirectional Unix-structured paths <code>/c/...</code>
+              &amp; <code>//srv/sh/...</code>), and <strong>WASI Preview 1</strong>
+              (<code>wasm32-wasip1</code>), alongside <strong>GPU</strong> (CUDA PTX / Vulkan
+              SPIR-V), pure-Zed <strong>HDL</strong> (SystemVerilog / FIRRTL), and
+              <strong>MCU</strong> (ARM Cortex-M / RISC-V RV32IMAC / AVR8) backend packages.
+            </p>
             <ul class="eco-links">
               <li>
                 <a href="https://zedpl.org/" target="_blank" rel="noopener noreferrer">
-                  <strong>zedpl.org</strong> &mdash; official homepage &amp; live playground
+                  <strong>zedpl.org</strong> &mdash; official homepage, installers &amp; playground
                 </a>
               </li>
               <li>
@@ -351,19 +391,19 @@ zedc mcp --root .  # LSP-backed MCP 2024-11-05 server (19 tools)</code></pre>
               <li>
                 <a href="https://github.com/ZedPL/zedc" target="_blank"
                   rel="noopener noreferrer">
-                  <strong>ZedPL/zedc</strong> &mdash; compiler, self-hosted core &amp; spec
+                  <strong>ZedPL/zedc</strong> &mdash; compiler, self-hosted packages &amp; spec
                 </a>
               </li>
               <li>
                 <a href="https://github.com/ZedPL/zedc/wiki" target="_blank"
                   rel="noopener noreferrer">
-                  <strong>Zed Wiki</strong> &mdash; motivation, PE &amp; multicore guide
+                  <strong>Zed Wiki</strong> &mdash; features, install channels, PE &amp; verification
                 </a>
               </li>
               <li>
                 <a href="https://github.com/ZedPL/libzed" target="_blank"
                   rel="noopener noreferrer">
-                  <strong>ZedPL/libzed</strong> &mdash; pure-Zed standard library &amp; charting
+                  <strong>ZedPL/libzed</strong> &mdash; 8-domain pure-Zed stdlib &amp; charting
                 </a>
               </li>
               <li>
@@ -379,9 +419,9 @@ zedc mcp --root .  # LSP-backed MCP 2024-11-05 server (19 tools)</code></pre>
                 </a>
               </li>
               <li>
-                <a href="https://marketplace.visualstudio.com/items?itemName=zedpl.zed"
+                <a href="https://marketplace.visualstudio.com/items?itemName=zedpl.zed-language-server"
                   target="_blank" rel="noopener noreferrer">
-                  <strong>VS Code (<code>zedpl.zed</code>)</strong> &mdash; LSP &amp; notebooks
+                  <strong>VS Code (<code>zedpl.zed-language-server</code>)</strong> &mdash; RP-DAG LSP, AST search &amp; notebooks
                 </a>
               </li>
               <li>

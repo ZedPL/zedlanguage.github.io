@@ -30,7 +30,7 @@
           "highlights": [
             "Clean, expression-oriented syntax with explicit loop mutation: private `acc` + trailing `acc'` (Form 3), dot-exposed `.acc` (Form 2), and pure `inst*.method()` struct updates.",
             "Division by zero, out-of-range indexes, and unit mix-ups are caught before your program ever runs.",
-            "Compiles to 238-286 KB stripped ELFs (down to 536 B static-syscall ELF) beating gcc -O3 C11 on 7/8 Core-0 benchmarks at 0.69x wall geomean across 6 native targets + WASI."
+            "Compiles to 238-286 KB stripped ELFs (down to 536 B static-syscall ELF) beating gcc -O3 C11 on 7/8 verified pre-opt-blitz Core-0 benchmarks at 0.69x wall geomean across Linux/macOS/Windows/WASI, plus GPU, HDL, and MCU backends."
           ],
           "example": {
             "code": "//@control cutoff slider min=0 max=10 step=1 label=\"Score cutoff\"\n//@control bonus checkbox label=\"Add +3 bonus per match\"\n//@output result meter label=\"Total score\" min=0 max=60 unit=\"pts\"\nscoreReading(reading: int, cutoff: int, bonus: bool) -> int {\n  extra = if bonus then 3 else 0;\n  if reading > cutoff then reading * 2 + extra else 0\n}\n\nreadings = [2, 4, 6, 9, 10];\ncutoff = 4;\nbonus = true;\nr = loop i {\n  initial .total = 0;\n  while i < readings.len;\n  val = readings[i];\n  total' = total + scoreReading(reading: val, cutoff:, bonus:);\n};\nr.total",
@@ -331,11 +331,11 @@
           "anchor": "#numbers-strings",
           "title": "Exact Integers, GPU/CPU Floats, Fractions & Text",
           "bfsLevel": 1,
-          "summary": "Zed spans exact whole numbers (`int`), exact fractions (`rat`), sub-byte integer domains (`u1`, `t1_58`, `i4`, `u4`), all 15 GPU/CPU floating-point formats (`f4e2m1` through `f128`), and UTF-8 text — compiling cleanly across 6 native targets + WASI with no external SDK.",
+          "summary": "Zed spans exact whole numbers (`int`), exact fractions (`rat`), sub-byte integer domains (`u1`, `t1_58`, `i4`, `u4`), all 15 GPU/CPU floating-point formats (`f4e2m1` through `f128`), and UTF-8 text — verified across Linux (`x86_64`/`aarch64`/`riscv64`), macOS, Windows (with Unix-structured paths `/c/...` & `//srv/sh/...`), WASI Preview 1, GPU, HDL, and MCU backends with no external SDK.",
           "highlights": [
             "`int` arithmetic never silently wraps around or loses precision, and exact `rat` fractions make `1/10 + 2/10 == 3/10` true.",
-            "Euclidean `mod` always gives a non-negative remainder, so clock and ring-buffer math just works.",
-            "Native support for 15 GPU/CPU float formats (`f4e2m1`..`f128`), sub-byte ints, and zero-SDK cross-compilation to 6 native targets + WASI."
+            "Euclidean `mod` always gives a non-negative remainder, and bounded `byte_at`/`char_at` narrow to statically total UTF-8 lookups.",
+            "Native support for 15 GPU/CPU float formats (`f4e2m1`..`f128`), sub-byte ints, and zero-SDK cross-compilation across Linux/macOS/Windows/WASI + GPU/HDL/MCU backends."
           ],
           "example": {
             "code": "//@control startHour slider min=0 max=23 step=1 label=\"Starting hour\" unit=\"h\"\n//@control shiftHours slider min=-24 max=24 step=1 label=\"Hour shift\" unit=\"h\"\n//@output result number label=\"Wrapped 24h clock time\" unit=\":00\"\nwrapHour(hour: int, delta: int) -> int =\n  (hour + delta) mod 24;\n\nstartHour = 2;\nshiftHours = -5;\nwrapHour(hour: startHour, delta: shiftHours)",
@@ -415,7 +415,7 @@
           "summary": "Chain steps that might fail without nested `if` ladders or hidden exceptions. Each failure is a named value: handle it, translate it, or pass it on — and the compiler checks that nothing slips through.",
           "highlights": [
             "A return type like `int | #outOfBounds | #divByZero` lists every way the function can fail.",
-            "Multi-arm `else` clauses handle each failure separately — here they translate low-level failures into program-specific ones.",
+            "Multi-arm `else` clauses rewrite failures to disjoint domain atoms with zero annotation, or mark intentional in-domain defaults with single or double-ended `@sentinel`.",
             "Add a new failure to a function and every caller that must decide what to do is highlighted."
           ],
           "example": {
@@ -1123,7 +1123,7 @@
           "summary": "Zed's optimizer rewrites your math into faster forms — and every rewrite comes with a small certificate that a tiny, independently verified checker confirms before any machine code is produced.",
           "highlights": [
             "Rewrites like `(x + x) + (x * 0)` → `2 * x` are only accepted with a certificate showing they are equal.",
-            "The tiny-TCB checkers are formally verified in Lean 4 (1,520+ zero-trust machine-checked theorems with `#print axioms` guards under `--trust=0 -DwarningAsError=true`).",
+            "The tiny-TCB checkers are formally verified in Lean 4 (2,188/2,188 axiom-guarded zero-trust machine-checked theorems under `--trust=0 -DwarningAsError=true`).",
             "You get aggressive optimization without having to trust thousands of lines of optimizer code."
           ],
           "example": {

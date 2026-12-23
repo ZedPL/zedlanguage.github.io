@@ -8,7 +8,7 @@
   "summary": "Chain steps that might fail without nested `if` ladders or hidden exceptions. Each failure is a named value: handle it, translate it, or pass it on — and the compiler checks that nothing slips through.",
   "highlights": [
     "A return type like `int | #outOfBounds | #divByZero` lists every way the function can fail.",
-    "Multi-arm `else` clauses handle each failure separately — here they translate low-level failures into program-specific ones.",
+    "Multi-arm `else` clauses rewrite failures to disjoint domain atoms with zero annotation, or mark intentional in-domain defaults with single or double-ended `@sentinel`.",
     "Add a new failure to a function and every caller that must decide what to do is highlighted."
   ],
   "prerequisites": [
